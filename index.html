@@ -152,11 +152,15 @@ form{position:relative;max-width:50vw}
 .grid input,.grid select,.grid textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--pa);border-radius:0;padding:10px 0 6px;font-size:19px;resize:vertical;outline:0;appearance:none}
 /* Beim Antippen kein Rahmen, nur die eigene Linie eine Spur kraeftiger */
 .grid input:focus,.grid select:focus-visible,.grid textarea:focus{box-shadow:0 1px 0 var(--pa)}
+/* Automatisch ausgefuellt: Safari und Chrome faerben das Feld gelb oder blau. Innenschatten in Aubergine liegt darueber, Schrift bleibt hell */
+.grid input:-webkit-autofill{-webkit-text-fill-color:var(--pa);caret-color:var(--pa);-webkit-box-shadow:inset 0 0 0 99px var(--au);box-shadow:inset 0 0 0 99px var(--au)}
+.grid input:-webkit-autofill:focus{-webkit-box-shadow:0 1px 0 var(--pa),inset 0 0 0 99px var(--au);box-shadow:0 1px 0 var(--pa),inset 0 0 0 99px var(--au)}
 .grid option{color:var(--au)}
 .grid input::placeholder{color:inherit;opacity:.5}.grid select.leer{color:rgb(253 251 248/.5)}
 .zeile{display:grid;grid-template-columns:1fr;column-gap:20px;margin-bottom:14px}.zeile.mit-alter{grid-template-columns:1fr 6.4em}.zeile.neu{grid-template-columns:1fr 24px}.zeile.mit-alter.neu{grid-template-columns:1fr 6.4em 24px}
+.zeile.mit-alter{row-gap:10px;margin-bottom:30px}.zeile.mit-alter:last-child{margin-bottom:14px}.grid .bett{grid-column:1/3;grid-row:2}
 .weg,.plus{background:none;border:0;padding:0;cursor:pointer;outline-offset:4px}
-.weg{position:relative;align-self:stretch}.weg::before{content:"";position:absolute;inset:-4px -12px}
+.weg{position:relative;align-self:start;height:44px;grid-area:1/-2/2/-1}.weg::before{content:"";position:absolute;inset:-4px -12px}
 .weg i,.plus i{position:relative;display:inline-block;width:13px;height:13px;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
 .weg i{transform:rotate(45deg);margin-top:8px}.plus{display:inline-flex;align-items:center;gap:12px;padding:10px 12px 6px 0}.plus i{top:-2px}
 .nur-nein,.grid .kind{display:none}.mit-kind .grid .kind{display:block}.no .nur-nein{display:inline}.no .ok,.no .grid .ok{display:none}
@@ -299,7 +303,6 @@ Bahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.
         <div class="wide leute" role="group" aria-labelledby="lp" data-art="person"><p id="lp"><span class="ok" data-t="f1">Namen der Erwachsenen</span><span class="nur-nein" data-t="f1n">Eure Namen</span></p><div class="zeilen"></div><button type="button" class="plus"><i></i><span data-t="p1">Weitere Person</span></button></div>
         <label class="wide ok"><span data-t="f4">Kommen Kinder mit?</span><select name="kinder" data-opts="kids"><option>Nein</option><option>Ja</option></select></label>
         <div class="wide leute kind ok" role="group" aria-labelledby="lk" data-art="kind"><p id="lk" data-t="f5">Namen und Alter der Kinder</p><div class="zeilen"></div><button type="button" class="plus"><i></i><span data-t="p2">Weiteres Kind</span></button></div>
-        <label class="wide kind ok"><span data-t="f6">Braucht ihr ein Kinderbett?</span><select name="kinderbett" data-opts="beds"><option>Nein</option><option>Babybett</option><option>Zusatzbett</option><option>Beides</option></select></label>
         <label class="wide ok"><span data-t="f7">Allergien und Essenswünsche</span><input name="essen"></label>
         <label class="wide"><span data-t="f9">Nachricht an uns</span><textarea name="nachricht" rows="2"></textarea></label>
       </div>
@@ -317,22 +320,22 @@ lead:"Ein kleines Dorf auf den Hügeln zwischen Florenz und Siena, umgeben von W
 n1:"Freitag",d1:"15. Oktober",w1:"Anreise und Pizza-Party",n2:"Samstag",d2:"16. Oktober",w2:"Freie Trauung und Party",n3:"Sonntag",d3:"17. Oktober",w3:"Gemeinsames Frühstück und Abreise",
 info:[["Übernachtung","Wir schlafen alle in der Tenuta. Eure Zimmer sind von Freitag bis Sonntag organisiert, ihr müsst nichts selbst buchen.\n[Info zu den Zimmerkosten folgt]"],["Anreise","Florenz (FLR): rund 45 Minuten mit dem Auto.\nPisa (PSA): rund anderthalb Stunden mit dem Auto.\nBahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.\n[Infos zu Parken und Shuttle folgen]"],["Geschenke","[Geschenkewunsch folgt]"],["Kinder","[Antwort folgt]"],["Fragen","[Name und Telefon oder E-Mail folgen]"]],
 joy:"Wir freuen uns auf euch!",ask:"Seid ihr dabei?",by:"Bitte gebt uns bis zum 29. Januar 2027 Bescheid.",yes:"Ja",no:"Nein",
-f1:"Namen der Erwachsenen",p1:"Weitere Person",p2:"Weiteres Kind",f1n:"Eure Namen",f4:"Kommen Kinder mit?",f5:"Namen und Alter der Kinder",voll:"Vor- und Nachname",vor:"Name",alter:"Alter",weg:"Zeile entfernen",ages:["Alter","unter 1",...J],f6:"Braucht ihr ein Kinderbett?",f7:"Allergien und Essenswünsche",f9:"Nachricht an uns",
-kids:["Nein","Ja"],beds:["Nein","Babybett","Zusatzbett","Beides"],send:"Absenden",privacy:"Eure Angaben nutzen wir nur, um unser Hochzeitswochenende zu planen.",done:"Das ist eine Vorschau. Es wurde nichts gesendet."},
+f1:"Namen der Erwachsenen",p1:"Weitere Person",p2:"Weiteres Kind",f1n:"Eure Namen",f4:"Kommen Kinder mit?",f5:"Namen und Alter der Kinder",voll:"Vor- und Nachname",vor:"Name",alter:"Alter",weg:"Zeile entfernen",ages:["Alter","unter 1",...J],f6:"Wo schläft das Kind?",f7:"Allergien und Essenswünsche",f9:"Nachricht an uns",
+kids:["Nein","Ja"],beds:["Wo schläft das Kind?","Schläft im Elternbett","Babybett","Eigenes Bett"],send:"Absenden",privacy:"Eure Angaben nutzen wir nur, um unser Hochzeitswochenende zu planen.",done:"Das ist eine Vorschau. Es wurde nichts gesendet."},
 en:{date:"15–17 October 2027",rsvp:"Reply",come:"We’re getting married in Tuscany",
 lead:"A small village in the hills between Florence and Siena, surrounded by vineyards and olive groves. This is where we’ll celebrate with you all weekend.",map:"View on the map",
 n1:"Friday",d1:"15 October",w1:"Arrival and pizza party",n2:"Saturday",d2:"16 October",w2:"Wedding ceremony and party",n3:"Sunday",d3:"17 October",w3:"Breakfast together and departure",
 info:[["Accommodation","We are all staying at the Tenuta. Your rooms are arranged from Friday to Sunday. There is nothing you need to book.\n[Room cost details to follow]"],["Travel","Florence (FLR): about 45 minutes by car.\nPisa (PSA): about an hour and a half by car.\nTrain: to Poggibonsi–San Gimignano, then by taxi.\n[Parking and shuttle details to follow]"],["Gifts","[Gift wishes to follow]"],["Children","[Answer to follow]"],["Questions","[Name and phone or email to follow]"]],
 joy:"We can’t wait to see you!",ask:"Will you join us?",by:"Please let us know by 29 January 2027.",yes:"Yes",no:"No",
-f1:"Names of the adults",p1:"Add another person",p2:"Add another child",f1n:"Your names",f4:"Are you bringing children?",f5:"Children’s names and ages",voll:"First and last name",vor:"Name",alter:"Age",weg:"Remove this line",ages:["Age","under 1",...J],f6:"Do you need a children’s bed?",f7:"Allergies and dietary needs",f9:"A message for us",
-kids:["No","Yes"],beds:["No","Cot","Extra bed","Both"],send:"Send",privacy:"We will only use your details to plan our wedding weekend.",done:"This is a preview. Nothing was sent."},
+f1:"Names of the adults",p1:"Add another person",p2:"Add another child",f1n:"Your names",f4:"Are you bringing children?",f5:"Children’s names and ages",voll:"First and last name",vor:"Name",alter:"Age",weg:"Remove this line",ages:["Age","under 1",...J],f6:"Where will they sleep?",f7:"Allergies and dietary needs",f9:"A message for us",
+kids:["No","Yes"],beds:["Where will they sleep?","In the parents’ bed","Cot","Own bed"],send:"Send",privacy:"We will only use your details to plan our wedding weekend.",done:"This is a preview. Nothing was sent."},
 fr:{date:"15–17 octobre 2027",rsvp:"Répondre",come:"Nous nous marions en Toscane",
 lead:"Un petit village sur les collines entre Florence et Sienne, entouré de vignes et d’oliveraies. C’est ici que nous ferons la fête avec vous tout le week-end.",map:"Voir sur la carte",
 n1:"Vendredi",d1:"15 octobre",w1:"Arrivée et soirée pizza",n2:"Samedi",d2:"16 octobre",w2:"Cérémonie laïque et fête",n3:"Dimanche",d3:"17 octobre",w3:"Petit-déjeuner tous ensemble et départ",
 info:[["Hébergement","Nous dormons tous à la Tenuta. Vos chambres sont organisées du vendredi au dimanche, vous n’avez rien à réserver.\n[Infos sur le prix des chambres à venir]"],["Trajet","Florence (FLR) : environ 45 minutes en voiture.\nPise (PSA) : environ une heure et demie en voiture.\nTrain : jusqu’à Poggibonsi–San Gimignano, puis en taxi.\n[Infos parking et navette à venir]"],["Cadeaux","[Idées cadeaux à venir]"],["Enfants","[Réponse à venir]"],["Questions","[Nom et téléphone ou e-mail à venir]"]],
 joy:"Nous avons hâte de vous voir !",ask:"Serez-vous des nôtres ?",by:"Merci de nous répondre au plus tard le 29 janvier 2027.",yes:"Oui",no:"Non",
-f1:"Noms des adultes",p1:"Ajouter une personne",p2:"Ajouter un enfant",f1n:"Vos noms",f4:"Venez-vous avec des enfants ?",f5:"Prénoms et âges des enfants",voll:"Prénom et nom",vor:"Prénom",alter:"Âge",weg:"Supprimer cette ligne",ages:["Âge","< 1 an",...J],f6:"Faut-il un lit pour enfant ?",f7:"Allergies et régimes alimentaires",f9:"Un message pour nous",
-kids:["Non","Oui"],beds:["Non","Lit bébé","Lit d’appoint","Les deux"],send:"Envoyer",privacy:"Vos informations nous servent uniquement à organiser notre week-end de mariage.",done:"Ceci est un aperçu. Rien n’a été envoyé."}};
+f1:"Noms des adultes",p1:"Ajouter une personne",p2:"Ajouter un enfant",f1n:"Vos noms",f4:"Venez-vous avec des enfants ?",f5:"Prénoms et âges des enfants",voll:"Prénom et nom",vor:"Prénom",alter:"Âge",weg:"Supprimer cette ligne",ages:["Âge","< 1 an",...J],f6:"Où dort l’enfant ?",f7:"Allergies et régimes alimentaires",f9:"Un message pour nous",
+kids:["Non","Oui"],beds:["Où dort l’enfant ?","Dans le lit des parents","Lit bébé","Son propre lit"],send:"Envoyer",privacy:"Vos informations nous servent uniquement à organiser notre week-end de mariage.",done:"Ceci est un aperçu. Rien n’a été envoyé."}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
 let lang="de";
@@ -344,8 +347,8 @@ function texte(r){const t=T[lang];
   $$("[data-opts]",r).forEach(e=>{const i=Math.max(0,e.selectedIndex);e.replaceChildren(...t[e.dataset.opts].map(o=>new Option(o)));e.selectedIndex=i})}
 /* Eine Zeile je Person; bei Kindern mit Alter. Die erste Zeile bleibt immer stehen */
 function zeile(g,neu){const kind=g.dataset.art==="kind",z=document.createElement("div");z.className="zeile"+(kind?" mit-alter":"")+(neu?" neu":"");
-  z.innerHTML=(kind?'<input name="kind" data-ph="vor" autocomplete="off"><select name="alter" data-opts="ages" data-al="alter" class="leer"></select>':'<input name="person" data-ph="voll" autocomplete="'+(neu?"off":"name")+'">')+(neu?'<button type="button" class="weg" data-al="weg"><i></i></button>':"");
-  const a=$("select",z);if(a)a.onchange=()=>a.classList.toggle("leer",!a.selectedIndex);
+  z.innerHTML=(kind?'<input name="kind" data-ph="vor" autocomplete="off"><select name="alter" data-opts="ages" data-al="alter" class="leer"></select><select name="bett" class="bett leer" data-opts="beds" data-al="f6"></select>':'<input name="person" data-ph="voll" autocomplete="'+(neu?"off":"name")+'">')+(neu?'<button type="button" class="weg" data-al="weg"><i></i></button>':"");
+  $$("select",z).forEach(a=>a.onchange=()=>a.classList.toggle("leer",!a.selectedIndex));
   if(neu)$(".weg",z).onclick=()=>z.remove();
   $(".zeilen",g).append(z);texte(z);if(neu)$("input",z).focus()}
 function setLang(l){
