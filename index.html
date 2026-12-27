@@ -89,7 +89,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 
 
 .days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:520vh;background:var(--au);color:var(--pa)}
-.day{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.day{position:absolute;inset:0;overflow:hidden;will-change:opacity}
 .day img{height:100%;object-fit:cover;will-change:transform}
 .day::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(64 38 44/.88),rgb(64 38 44/.28) 48%,rgb(64 38 44/.3))}
 @media(min-width:761px) and (min-aspect-ratio:1/1){.tall{background:var(--au)}.tall img{position:absolute;inset:0 0 0 auto;width:var(--w,54%);object-position:50% var(--y,40%);transform-origin:100% 50%;-webkit-mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 22%,rgb(0 0 0/.9) 36%,#000 46%);mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 22%,rgb(0 0 0/.9) 36%,#000 46%)}
@@ -167,17 +167,27 @@ form{position:relative;max-width:50vw}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
 @media(min-width:761px){.by span{display:block}}
+/* Weiche Uebergaenge: jede Flaeche laeuft oberhalb ihrer Kante aus, und ihr Foto taucht darunter aus derselben Farbe auf */
+.days::before,.days::after,.info::before,.lemon::after,.answer::before{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.days::before{bottom:100%;height:55vh;background:linear-gradient(to top,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+.days::after{top:0;height:38vh;z-index:2;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+.info::before{bottom:100%;height:55vh;background:linear-gradient(to top,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+.lemon::after{top:0;height:34vh;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+.answer::before{top:0;height:26vh;z-index:1;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+form{z-index:2}
+/* Eigene Ebenen: sonst zeichnet Safari sie in der festgehaltenen Buehne hinter das Foto */
+.veil,.come,.dawn,.where,.title,.day::after,.cap{will-change:opacity,transform}
 /* Safari am iPhone faerbt unten einen Balken ein, sobald eine Flaeche mit position:sticky den Rand beruehrt.
    Deshalb haelt am Handy eine Scroll-Animation die Buehnen fest; sie reichen --under weit hinter die Leiste. */
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
  :root{--under:120px}
  .hero{--h:470vh;position:relative}.days{--h:440vh}
- .hero,.days{view-timeline:--buehne block;overflow:clip}
- .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing 100%}
+ .hero,.days{view-timeline:--buehne block}.hero{overflow:clip}
+ .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
  .hero .stage::before{display:none}
  .cap{bottom:calc(3vh + var(--bar) + var(--under))}.where{padding-bottom:calc(3vh + var(--bar) + var(--under))}
  .day img{height:calc(100% - 13vh - var(--bar) - var(--under))}
- @keyframes halten{to{transform:translate3d(0,var(--h),0)}}
+ @keyframes halten{to{transform:translate3d(0,calc(var(--h) - 100lvh),0)}}
 }}
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
@@ -319,8 +329,10 @@ function draw(){
   const d=ease(cl((s-2.8)/.6));dawn.style.opacity=d;dawn.style.transform=`scale(${1.14-.14*ease(cl((s-2.6)/1.6))})`;
   const t=ease(cl((s-3.2)/.45));where.style.opacity=t;where.style.visibility=t?"visible":"hidden";where.style.transform=`translate3d(0,${(1-t)*50}px,0)`;
   p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2*vh))*2.5;
-  day.forEach((d,i)=>{const q=i?ease(cl((p-(i-1)-.35)/.65)):1;d.style.clipPath=`inset(${100*(1-q)}% 0 0)`;d.style.visibility=q>0?"":"hidden";
-    $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;$(".cap",d).style.transform=i?`translateY(${(1-q)*18}vh)`:""});
+  /* Tageswechsel: Foto und Text laufen in Aubergine aus, dann taucht der naechste Tag daraus auf */
+  const on=day.map((d,i)=>i?cl((p-(i-1)-.25)/.75):1),soft=x=>{x=cl(x);return x*x*(3-2*x)};
+  day.forEach((d,i)=>{const q=i?soft((on[i]-.49)/.51):1,n=1-soft((on[i+1]||0)/.51),o=q*n;d.style.opacity=o;d.style.visibility=o>0?"":"hidden";
+    $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;$(".cap",d).style.transform=`translateY(${i?(1-q)*4:0}vh)`});
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
   $("#nav").classList.toggle("moved",scrollY>vh*.04);
   $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*.5);
