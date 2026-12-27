@@ -42,7 +42,7 @@ a{color:inherit}
 .nav .pill:hover{background:var(--cr);color:var(--au);box-shadow:none}
 
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
-.hero{height:600vh;background:var(--au)}
+.hero{height:632vh;background:var(--au)}
 .pan{position:absolute;top:0;left:50%;width:max(100vw,122vh);max-width:none;transform:translate3d(-50%,0,0);will-change:transform}
 @media(max-width:760px),(max-aspect-ratio:1/1){.hero .stage::before{content:"";position:absolute;inset:auto 0 0;height:calc(var(--bar) + 11vh);z-index:1;background:linear-gradient(to top,var(--au) var(--bar),rgb(64 38 44/.5) calc(var(--bar) + 4vh),transparent);pointer-events:none}.title,.come,.where{z-index:2}}
 .veil{position:absolute;inset:0;background:var(--au);opacity:0}
@@ -88,7 +88,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .link{display:inline-block;margin-top:.5em;color:var(--cr);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 
-.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:520vh;background:var(--au);color:var(--pa)}
+.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:552vh;background:var(--au);color:var(--pa)}
 .day{position:absolute;inset:0;overflow:hidden;will-change:opacity}
 .day img{height:100%;object-fit:cover;will-change:transform}
 .day::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(64 38 44/.88),rgb(64 38 44/.28) 48%,rgb(64 38 44/.3))}
@@ -97,7 +97,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .drive{background:var(--au)}.drive img{width:116%;max-width:none;object-position:0 72%;transform-origin:0 50%}
 @media(max-width:760px),(max-aspect-ratio:1/1){.day{background:var(--au)}.day img{width:100%;height:calc(85% - var(--bar) - var(--under));transform-origin:50% 100%;-webkit-mask:linear-gradient(to top,transparent,#000 24%);mask:linear-gradient(to top,transparent,#000 24%)}.drive img{object-position:46% 50%}
  .day::after{background:linear-gradient(to top,rgb(64 38 44/.8),rgb(64 38 44/.08) 46%,rgb(64 38 44/.2))}
- .hero{height:470vh}.days{height:440vh}}
+ .hero{height:502vh}.days{height:472vh}}
 .cap{position:absolute;z-index:1;inset:auto var(--pad) calc(clamp(28px,6vh,64px) + var(--bar) + var(--under));display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:2em}
 .cap h2{font-size:clamp(76px,13.5vw,260px);line-height:.84;grid-column:1/-1;grid-row:1;margin-left:-.03em;padding-bottom:.2em}
 .cap p{font-size:clamp(20px,1.9vw,32px)}
@@ -169,11 +169,11 @@ form{position:relative;max-width:50vw}
 @media(min-width:761px){.by span{display:block}}
 /* Weiche Uebergaenge: jede Flaeche laeuft oberhalb ihrer Kante aus, und ihr Foto taucht darunter aus derselben Farbe auf */
 .days::before,.days::after,.info::before,.lemon::after,.answer::before{content:"";position:absolute;left:0;right:0;pointer-events:none}
-.days::before{bottom:100%;height:55vh;background:linear-gradient(to top,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
-.days::after{top:0;height:38vh;z-index:2;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
-.info::before{bottom:100%;height:55vh;background:linear-gradient(to top,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
-.lemon::after{top:0;height:34vh;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
-.answer::before{top:0;height:26vh;z-index:1;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+.days::before{bottom:100%;height:32vh;background:linear-gradient(to top,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+.days::after{top:0;height:26vh;z-index:2;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+.info::before{bottom:100%;height:32vh;background:linear-gradient(to top,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+.lemon::after{top:0;height:22vh;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
+.answer::before{top:0;height:18vh;z-index:1;background:linear-gradient(to bottom,rgb(253 251 248),rgb(253 251 248/.92) 14%,rgb(253 251 248/.74) 30%,rgb(253 251 248/.5) 47%,rgb(253 251 248/.26) 64%,rgb(253 251 248/.09) 82%,rgb(253 251 248/0))}
 form{z-index:2}
 /* Eigene Ebenen: sonst zeichnet Safari sie in der festgehaltenen Buehne hinter das Foto */
 .veil,.come,.dawn,.where,.title,.day::after,.cap{will-change:opacity,transform}
@@ -181,7 +181,7 @@ form{z-index:2}
    Deshalb haelt am Handy eine Scroll-Animation die Buehnen fest; sie reichen --under weit hinter die Leiste. */
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
  :root{--under:120px}
- .hero{--h:470vh;position:relative}.days{--h:440vh}
+ .hero{--h:502vh;position:relative}.days{--h:472vh}
  .hero,.days{view-timeline:--buehne block}.hero{overflow:clip}
  .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
  .hero .stage::before{display:none}
@@ -321,18 +321,19 @@ function setLang(l){
 const hero=$(".hero"),stage=$(".stage"),pan=$(".pan"),title=$(".title"),veil=$(".veil"),dawn=$(".dawn"),where=$(".where"),days=$(".days"),day=$$(".day");
 function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle("on",p*w.length>i+.2))}
 function draw(){
-  const under=parseFloat(getComputedStyle(stage).getPropertyValue("--under"))||0,vh=stage.offsetHeight-under,from=+getComputedStyle(pan).getPropertyValue("--from")||0,k=4/Math.max(1,hero.offsetHeight/vh-2);
+  const under=parseFloat(getComputedStyle(stage).getPropertyValue("--under"))||0,vh=stage.offsetHeight-under,from=+getComputedStyle(pan).getPropertyValue("--from")||0,k=4/Math.max(1,hero.offsetHeight/vh-2.32);
   const s=-hero.getBoundingClientRect().top/vh*k;let p=cl(s/2.3),travel=Math.max(0,pan.offsetHeight-vh);
   pan.style.transform=`translate3d(-50%,${-(travel*from+(travel*(1-from)-under)*ease(cl(p/.72)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`;
   const out=cl(p/.3);title.style.transform=`translate3d(0,${-out*vh*.45}px,0)`;title.style.opacity=1-cl((out-.35)/.6);title.style.visibility=out>=1?"hidden":"";
   veil.style.opacity=.62*cl((p-.55)/.2)+.38*ease(cl((s-2.45)/.45));words(".come",cl((p-.6)/.26));$(".come").style.opacity=1-cl((s-2.5)/.3);
   const d=ease(cl((s-2.8)/.6));dawn.style.opacity=d;dawn.style.transform=`scale(${1.14-.14*ease(cl((s-2.6)/1.6))})`;
   const t=ease(cl((s-3.2)/.45));where.style.opacity=t;where.style.visibility=t?"visible":"hidden";where.style.transform=`translate3d(0,${(1-t)*50}px,0)`;
-  p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2*vh))*2.5;
-  /* Tageswechsel: Foto und Text laufen in Aubergine aus, dann taucht der naechste Tag daraus auf */
-  const on=day.map((d,i)=>i?cl((p-(i-1)-.25)/.75):1),soft=x=>{x=cl(x);return x*x*(3-2*x)};
-  day.forEach((d,i)=>{const q=i?soft((on[i]-.49)/.51):1,n=1-soft((on[i+1]||0)/.51),o=q*n;d.style.opacity=o;d.style.visibility=o>0?"":"hidden";
-    $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;$(".cap",d).style.transform=`translateY(${i?(1-q)*4:0}vh)`});
+  p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2.32*vh))*2.5;
+  /* Tageswechsel: der naechste Tag schiebt sich von unten darueber, mit weich auslaufender Kante (K % hoch) */
+  const on=day.map((d,i)=>i?ease(cl((p-(i-1)-.35)/.65)):1);
+  day.forEach((d,i)=>{const q=on[i],K=30,e=q*(100+K);
+    d.style.webkitMaskImage=d.style.maskImage=q<1?`linear-gradient(to top,#000 ${e-K}%,rgb(0 0 0/.8) ${e-K*.72}%,rgb(0 0 0/.5) ${e-K*.5}%,rgb(0 0 0/.2) ${e-K*.28}%,transparent ${e}%)`:"none";d.style.visibility=q>0?"":"hidden";
+    $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;const c=$(".cap",d);c.style.opacity=1-cl((on[i+1]||0)/.22);c.style.transform=`translateY(${i?(1-q)*18:0}vh)`});
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
   $("#nav").classList.toggle("moved",scrollY>vh*.04);
   $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*.5);
