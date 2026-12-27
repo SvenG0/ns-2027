@@ -168,9 +168,9 @@ form{position:relative;max-width:50vw}
  .row b{font-size:6.5vw}.row button{padding:5px 0}
  .grid{grid-template-columns:1fr}
  /* lvh statt svh: mit der Safari-Leiste oben ist der Schirm am Seitenende viel hoeher als am Anfang */
- .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:18px;scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:-24px}.by{margin-top:.9em}.choice{margin-top:1.3em}
+ .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:18px;scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:6px}.by{margin-top:.75em}.choice{margin-top:1.1em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .pair img{--ph:max(118vw,calc(100lvh - 115px - 12.2vw - var(--zeile,0px)));--pw:max(108.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
+ .pair img{--ph:max(118vw,calc(100lvh - 139px - 12.2vw - var(--zeile,0px)));--pw:max(108.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
  .answer h2{font-size:12.2vw}
  .choice{gap:12px;max-width:none}.choice span{font-size:18px}
 }
@@ -215,6 +215,7 @@ form{z-index:2}
  @keyframes halten{to{transform:translate3d(0,calc(var(--h) - 100lvh),0)}}
 }}
 @media(max-width:360px){.by{font-size:15px;letter-spacing:0}.choice{margin-top:1em}:root{--zeile:8px}:root:lang(fr){--zeile:calc(12.2vw + 8px)}}
+@media(max-width:360px){:root:lang(fr) .pair img{--ph:112vw}}
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
 html:not(.js) .nav{position:absolute;justify-content:flex-end}
