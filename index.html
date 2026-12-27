@@ -8,15 +8,15 @@
 <title>Nana & Sven</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=Josefin+Sans:wght@300&family=Playfair:opsz,wght@5..1200,450&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300&family=Playfair:opsz,wght@5..1200,450&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>:root{--au:#40262C;--bo:#83243D;--ro:#E7B5A9;--cr:#EBCFA7;--pa:#FDFBF8;
---head:"Playfair","Playfair Display",Didot,serif;--body:"Cormorant Garamond",Georgia,serif;--pad:clamp(20px,4vw,64px);--bar:0px;--under:0px}
+--head:"Playfair","Playfair Display",Didot,serif;--body:"Josefin Sans","Avenir Next",sans-serif;--pad:clamp(20px,4vw,64px);--bar:0px;--under:0px}
 /* --bar: Hoehe der Adressleiste am Handy. Buehnen fuellen den ganzen Schirm, Texte bleiben darueber sichtbar. */
 @supports(height:100lvh){:root{--bar:calc(100lvh - 100svh)}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--au);color:var(--au);font:500 clamp(19px,1.5vw,23px)/1.4 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{background:var(--au);color:var(--au);font:300 clamp(17px,1.3vw,20px)/1.5 var(--body);letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
 /* Alle Ueberschriften in der Schrift von SAVE THE DATE (Playfair). opsz je Groesse: hoeher = feinere duenne Striche */
 h1,h2,.std,.lead,.come,.row b{font-family:var(--head);font-weight:450;font-variation-settings:"opsz" 100;letter-spacing:-.02em;line-height:1}
 img{display:block;width:100%}
@@ -107,7 +107,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
  .hero{height:502vh}.days{height:472vh}}
 .cap{position:absolute;z-index:1;inset:auto var(--pad) calc(clamp(28px,6vh,64px) + var(--bar) + var(--under));display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:2em}
 .cap h2{font-size:clamp(62px,10.5vw,204px);line-height:.9;grid-column:1/-1;grid-row:1;margin-left:-.03em;padding-bottom:.2em}
-.cap p{font-size:clamp(20px,1.9vw,32px)}
+.cap p{font-size:clamp(17px,1.5vw,25px)}
 .cap .what{text-align:right}
 
 .info{min-height:100vh;min-height:100svh;position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;background:var(--au);color:var(--pa);display:grid;grid-template-columns:repeat(12,1fr);padding:clamp(120px,20vh,220px) var(--pad);align-items:start}
@@ -138,25 +138,25 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
  -webkit-mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent),linear-gradient(to top,transparent,#000 22%);-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent),linear-gradient(to top,transparent,#000 22%);mask-composite:intersect}
 form{position:relative;max-width:50vw}
 .answer h2{font-size:clamp(46px,6.6vw,126px);line-height:1;margin-left:-.03em}
-.by{margin-top:1.4em;max-width:23em;font-size:clamp(21px,2vw,32px)}
+.by{margin-top:1.4em;max-width:25em;font-size:clamp(17px,1.5vw,24px)}
 .choice{border:0;padding:0;margin-top:1.6em;display:flex;flex-wrap:wrap;gap:12px}
 .choice label{position:relative;cursor:pointer}
 .choice input{position:absolute;opacity:0;inset:0}
-.choice span{display:block;border:1px solid var(--pa);border-radius:99px;padding:.5em 1.2em;font-size:clamp(21px,2vw,30px);transition:.3s}
+.choice span{display:block;border:1px solid var(--pa);border-radius:99px;padding:.5em 1.2em;font-size:clamp(18px,1.6vw,24px);transition:.3s}
 @media(hover:hover){.choice label:hover span{background:rgb(253 251 248/.1)}}
 .choice:has(:checked) input:not(:checked)+span{opacity:.5}
 .choice input:checked+span{box-shadow:inset 0 0 0 1px var(--pa)}
 .choice input:focus-visible+span{outline:2px solid var(--pa);outline-offset:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;max-width:640px;padding:56px 0 40px}
 .grid label{display:block}.grid .wide{grid-column:1/-1}
-.grid input,.grid select,.grid textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--pa);border-radius:0;padding:8px 0;font-size:24px;resize:vertical;outline-offset:6px;appearance:none}
+.grid input,.grid select,.grid textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--pa);border-radius:0;padding:10px 0 6px;font-size:19px;resize:vertical;outline-offset:6px;appearance:none}
 .grid option{color:var(--au)}
 .no .ok{display:none}
-.big{font-size:24px;padding:16px 40px}
+.big{font-size:18px;padding:18px 36px 14px}
 .note{margin-top:1.4em;max-width:30em}.done{color:var(--cr);margin-top:.8em;min-height:1.4em}
 
 /* Ja und Nein: gleich gross, zusammen so breit wie der Text */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:26em}.choice label{display:block}.choice span{display:block;text-align:center;padding:.6em 1em}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:26em}.choice label{display:block}.choice span{display:block;text-align:center;padding:.8em 1em .62em}
 @media(max-width:760px){
  .where{grid-template-columns:1fr;padding-top:30vh}.addr{text-align:left}
  .come{font-size:12.4vw}
@@ -170,9 +170,9 @@ form{position:relative;max-width:50vw}
  /* lvh statt svh: mit der Safari-Leiste oben ist der Schirm am Seitenende viel hoeher als am Anfang */
  .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:18px;scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:-24px}.by{margin-top:.9em}.choice{margin-top:1.3em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .pair img{--ph:max(118vw,calc(100lvh - 135px - 15vw));--pw:max(108.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
+ .pair img{--ph:max(118vw,calc(100lvh - 115px - 12.2vw - var(--zeile,0px)));--pw:max(108.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
  .answer h2{font-size:12.2vw}
- .choice{gap:12px;max-width:none}.choice span{font-size:22px}
+ .choice{gap:12px;max-width:none}.choice span{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -191,7 +191,9 @@ form{z-index:2}
 .addr span{display:none}
 @media(max-width:760px),(max-aspect-ratio:1/1){.dawn{height:calc(100% - var(--under) - var(--bar) - 13vh);object-position:58% 100%;transform-origin:50% 0;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.04) 6%,rgb(0 0 0/.14) 13%,rgb(0 0 0/.32) 21%,rgb(0 0 0/.55) 29%,rgb(0 0 0/.78) 37%,rgb(0 0 0/.93) 44%,#000 52%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.04) 6%,rgb(0 0 0/.14) 13%,rgb(0 0 0/.32) 21%,rgb(0 0 0/.55) 29%,rgb(0 0 0/.78) 37%,rgb(0 0 0/.93) 44%,#000 52%)}}
 @media(max-width:760px) and (min-height:641px),(max-aspect-ratio:1/1) and (min-height:641px){.where{background:none}}
-@media(max-width:760px){.where{gap:.55em}.where h2{font-size:9.1vw}.where>p,.addr{font-size:17px;line-height:1.3}.where>p{text-wrap:pretty}.addr{font-size:min(16px,4.4vw)}.addr br{display:none}.addr span{display:inline}.addr .link{margin-top:.35em}}
+/* Französisch: Frage läuft über zwei Zeilen */
+@media(max-width:760px){:root:lang(fr){--zeile:12.2vw}}
+@media(max-width:760px){.where{gap:.55em}.where h2{font-size:9.1vw}.where>p,.addr{font-size:15px;line-height:1.45}.where>p{text-wrap:pretty}.addr{font-size:min(14px,3.75vw)}.addr br{display:none}.addr span{display:inline}.addr .link{margin-top:.35em}}
 @media(min-width:600px) and (max-aspect-ratio:1/1){.dawn{height:calc(100% - var(--under) - var(--bar) - 8vh)}}
 /* Eigene Ebenen: sonst zeichnet Safari sie in der festgehaltenen Buehne hinter das Foto */
 .veil,.come,.dawn,.where,.title,.day::after,.cap{will-change:opacity,transform}
@@ -212,6 +214,7 @@ form{z-index:2}
  @keyframes halten-tage{to{transform:translate3d(0,calc(var(--h) - 100lvh - var(--over)),0)}}
  @keyframes halten{to{transform:translate3d(0,calc(var(--h) - 100lvh),0)}}
 }}
+@media(max-width:360px){.by{font-size:15px;letter-spacing:0}.choice{margin-top:1em}:root{--zeile:8px}:root:lang(fr){--zeile:calc(12.2vw + 8px)}}
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
 html:not(.js) .nav{position:absolute;justify-content:flex-end}
