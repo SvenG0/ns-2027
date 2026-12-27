@@ -128,7 +128,8 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .fold p{padding:.3em 0 1.6em;max-width:28em;white-space:pre-line}
 @media(min-width:761px){.fold p{max-width:min(28em,35vw)}}
 
-.answer{position:relative;background:var(--au);color:var(--pa);min-height:100svh;padding:clamp(110px,18vh,180px) var(--pad) clamp(80px,12vh,140px);overflow:clip}
+/* z-index: sonst legt sich bei hohen Schirmen die Buehne der Tage ueber den Anfang des Fotos */
+.answer{position:relative;z-index:2;background:var(--au);color:var(--pa);min-height:100svh;padding:clamp(110px,18vh,180px) var(--pad) clamp(80px,12vh,140px);overflow:clip}
 .pair{position:absolute;inset:0 6% 0 auto;width:min(49%,940px)}
 .pair img{position:sticky;top:0;height:100vh;height:100svh;object-fit:cover;object-position:50% 38%;filter:brightness(.86) saturate(.9);
  -webkit-mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent),linear-gradient(to top,transparent,#000 22%);-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent),linear-gradient(to top,transparent,#000 22%);mask-composite:intersect}
@@ -157,15 +158,15 @@ form{position:relative;max-width:50vw}
  .where{grid-template-columns:1fr;padding-top:30vh}.addr{text-align:left}
  .come{font-size:15.5vw}
  .cap{grid-template-columns:1fr}.cap h2{font-size:21vw}.cap .what{text-align:left}
- .info{display:block;padding-top:0}.list{margin-top:-19vw}
+ .info{display:block;padding-top:0;padding-bottom:clamp(90px,13vh,130px)}.list{margin-top:-19vw}
  .lemon{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
  .lemon img{position:static;height:116vw;object-position:66% 50%;-webkit-mask:linear-gradient(to top,transparent 7%,#000 34%);mask:linear-gradient(to top,transparent 7%,#000 34%)}
  .row i{width:20px;height:20px}.row i::before,.row i::after{inset:9.5px 0}
  .row b{font-size:10.5vw}
  .grid{grid-template-columns:1fr}
- .answer{padding-top:0;min-height:calc(100svh + 62px);padding-bottom:18px;scroll-margin-top:-80px}form{max-width:none;margin-top:-28vw}.by{margin-top:.9em}.choice{margin-top:1.3em}
+ .answer{padding-top:0;min-height:calc(100svh + 62px);padding-bottom:18px;scroll-margin-top:-80px}form{max-width:none;margin-top:-24px}.by{margin-top:.9em}.choice{margin-top:1.3em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .pair img{position:static;width:111%;max-width:none;margin-left:-11%;height:max(120vw,calc(100svh - 119px + 13vw));object-position:50% 8%;-webkit-mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%);mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%)}
+ .pair img{position:static;height:max(118vw,calc(100svh - 95px - 15vw));object-position:55% 100%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
  .answer h2{font-size:16vw}
  .choice{gap:12px;max-width:none}.choice span{font-size:22px}
 }
@@ -178,8 +179,9 @@ form{position:relative;max-width:50vw}
 .days::after{top:0;height:26vh;z-index:2;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
 .info::before{bottom:calc(100% - 1px);height:32vh;background:linear-gradient(to top,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
 .lemon::after{top:-1px;height:20vh;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
-.answer::before{top:-1px;height:11vh;z-index:1;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+.answer::before{top:-1px;height:15vh;z-index:1;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
 form{z-index:2}
+.pair img,.lemon img{clip-path:inset(2px 0 0)}
 /* Tenuta am Handy: viel Bild, das sehr weich nach Aubergine auslaeuft, darunter ein kompakter Textblock.
    Das Foto ist unten (liegt im Verlauf) verlaengert, damit weniger Breite abgeschnitten wird */
 .addr span{display:none}
