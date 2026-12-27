@@ -272,16 +272,18 @@ form{z-index:2}
  .js .dawn{inset:0 0 auto;height:auto;aspect-ratio:2200/2518}
  .js .where{background:linear-gradient(to top,rgb(64 38 44/.9),rgb(64 38 44/.45) 14%,transparent 34%),radial-gradient(75% 105% at 0 100%,rgb(64 38 44/.94),rgb(64 38 44/.78) 38%,rgb(64 38 44/.34) 70%,transparent)}
 }
-/* Fragen am Handy: das Foto bleibt stehen, die Woerter gleiten darueber (site.js: fokus).
-   Danach blendet das Paar direkt ueber das Dorf, ohne leere Flaeche dazwischen */
+/* Fragen am Handy: eine Buehne (.lemon) mit Dorf und Paar uebereinander bleibt stehen (site.js: fokus) */
+.paar{display:none}
 @media(max-width:760px){
- .js{--ueber:72lvh}
+ .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
  .js .info{padding-bottom:0}
- .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
- .js .lemon img{height:100%;object-position:33% 50%;-webkit-mask:none;mask:none}
+ .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
+ .js .lemon img{position:absolute;top:0;height:100%;object-position:33% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 4%,rgb(0 0 0/.4) 10%,rgb(0 0 0/.72) 16%,rgb(0 0 0/.93) 22%,#000 28%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
- .js .lemon::after{z-index:2}
- .js .list{z-index:3;margin-top:-6vh;padding-bottom:calc(var(--ueber) + 4lvh)}
+ .js .lemon::after{display:none}
+ .js .lemon .paar{display:block;z-index:2;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
+  --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
+ .js .list{z-index:3;margin-top:-6vh;padding-bottom:135lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
  .js:lang(fr) .row b{font-size:8.8vw}
  .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
@@ -290,18 +292,18 @@ form{z-index:2}
  .js .row i{width:15px;height:15px;opacity:0}.js .row i::before,.js .row i::after{inset:7px 0}
  .js .row.an i{opacity:1}
  .js .fold p{padding:.5em 0 1.8em;max-width:none}
- /* Paar: oben und unten lange, weiche Kanten; das Aubergine kommt erst unter dem schon sichtbaren Foto dazu */
- .js .answer{margin-top:calc(-1*var(--ueber));background:linear-gradient(to bottom,rgb(64 38 44/0) 2lvh,rgb(64 38 44/.14) 7lvh,rgb(64 38 44/.42) 13lvh,rgb(64 38 44/.76) 19lvh,rgb(64 38 44/.95) 25lvh,rgb(64 38 44) 30lvh)}
- .js .answer::before,.js .pair::after{display:none}
- .js .answer>*{position:relative;z-index:1}.js .answer>.pair{z-index:0;margin-bottom:-8lvh}
- .js .pair img{height:calc(var(--ph) + 8lvh);animation:none;transform:none;clip-path:none;will-change:auto;
-  --oben:linear-gradient(to bottom,transparent 4px,rgb(0 0 0/.05) 3lvh,rgb(0 0 0/.18) 7lvh,rgb(0 0 0/.4) 12lvh,rgb(0 0 0/.66) 17lvh,rgb(0 0 0/.88) 22lvh,#000 28lvh);
-  --unten:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 10%,rgb(0 0 0/.35) 15%,rgb(0 0 0/.58) 20%,rgb(0 0 0/.8) 26%,rgb(0 0 0/.94) 32%,#000 38%);
-  -webkit-mask:var(--oben) no-repeat,var(--unten) no-repeat;-webkit-mask-composite:source-in;mask:var(--oben) no-repeat,var(--unten) no-repeat;mask-composite:intersect}
- /* weicher Auslauf unter der Browserleiste statt einer harten Kante */
- .js .nav::before{content:"";position:absolute;inset:0 0 auto;height:17vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.9) 14%,rgb(64 38 44/.7) 30%,rgb(64 38 44/.45) 48%,rgb(64 38 44/.22) 66%,rgb(64 38 44/.07) 84%,rgb(64 38 44/0))}
- .js .nav.weich::before{opacity:1}
+ .js .pair,.js .answer::before{display:none}
+ .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px);background:none;scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px)}
 }
+/* Wie bei .stage: nicht mit sticky festhalten, sonst malt Safari oben und unten einen Balken. Die Buehne reicht --over hinter die Uhr */
+@supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
+ .js .info{view-timeline:--fragen block}
+ .js .info::after{content:"";display:block}
+ .js .lemon{position:absolute;left:var(--pad);right:var(--pad);top:calc(-1*var(--over));height:calc(100lvh + var(--over));animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(var(--hi,300lvh) - 100lvh)}
+ .js .lemon img:not(.paar){animation:none}
+ .js .list{margin-top:0;padding-top:calc(100lvh - 6vh)}
+ @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
+}}
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
 html:not(.js) .nav{position:absolute;justify-content:flex-end}
@@ -459,24 +461,29 @@ function setLang(l){
     if(nach!==undefined){const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.href=KARTE;a.textContent=t.karte;$("p",r).append(a,nach)}
     $("button",r).onclick=e=>{if(e.detail)e.currentTarget.blur();const on=!r.classList.contains("open");$$(".row").forEach(x=>{const y=x===r&&on;x.classList.toggle("open",y);$("button",x).setAttribute("aria-expanded",y)});
       if(handy.matches){fokus();if(on){const vor=$$("#list .row button").slice(0,i).reduce((h,b)=>h+b.offsetHeight,0);
-        scrollTo({top:scrollY+$("#list").getBoundingClientRect().top+vor-innerHeight*.2,behavior:ruhig.matches?"instant":"smooth"})}}};
+        scrollTo({top:scrollY+$("#list .row").getBoundingClientRect().top+vor-innerHeight*.2,behavior:ruhig.matches?"instant":"smooth"})}}};
     return r}));
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   {const d=$("#done"),k=d.dataset.k;d.textContent=k?t[k]:""}draw();
 }
 const hero=$(".hero"),stage=$(".stage"),pan=$(".pan"),title=$(".title"),veil=$(".veil"),dawn=$(".dawn"),where=$(".where"),days=$(".days"),day=$$(".day");
 function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle("on",p*w.length>i+.2))}
-/* Handy: die Fragen gleiten gross ueber das stehende Foto. Das Wort an der Reihe leuchtet, das Foto wird dabei dunkler */
-const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)");
+/* Handy: Dorf und Paar liegen uebereinander in einer festgehaltenen Buehne (.lemon). Die Fragen gleiten darueber,
+   danach blendet das Paar an seinem Platz auf und die Rueckmeldung kommt von unten dazu */
+const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
+paar.className="paar";lemon.append(paar);
 function fokus(){
   if(!handy.matches)return;const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const b={top:l.getBoundingClientRect().top,height:r.at(-1).getBoundingClientRect().bottom-l.getBoundingClientRect().top},paar=$(".answer").getBoundingClientRect().top,offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
+  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-(parseFloat(getComputedStyle(lemon).getPropertyValue("--over"))||0);
+  const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const d=Math.max(cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),cl((H*.42-paar)/(H*.36)));
-  $(".lemon").style.setProperty("--d",d.toFixed(3))}
-new ResizeObserver(()=>fokus()).observe($("#list"));
+  const p=ease(cl((1.72*V-i.bottom)/(.56*V))),d=cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),k=cl(1-i.top/(H*.35));
+  lemon.style.setProperty("--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));lemon.style.setProperty("--p",p.toFixed(3));l.style.opacity=(1-cl((1.8*V-i.bottom)/(.34*V))).toFixed(3);
+  lemon.style.webkitMaskImage=lemon.style.maskImage=k<1?`linear-gradient(to bottom,rgb(0 0 0/${k}),rgb(0 0 0/${.35+.65*k}) 14%,#000 32%)`:"none"}
+handy.addEventListener("change",()=>{if(!handy.matches){lemon.style.webkitMaskImage=lemon.style.maskImage="";$("#list").style.opacity=""}fokus()});
+new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
 function draw(){
   const px=v=>parseFloat(getComputedStyle(stage).getPropertyValue(v))||0,vh=stage.offsetHeight-px("--under")-px("--over"),horizon=+getComputedStyle(pan).getPropertyValue("--at"),end=+getComputedStyle(pan).getPropertyValue("--end"),k=4/Math.max(1,hero.offsetHeight/vh-2.32);
   const s=-hero.getBoundingClientRect().top/vh*k;let p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=horizon-.647*ph,y1=end-ph;
@@ -495,9 +502,8 @@ function draw(){
     d.style.webkitMaskImage=d.style.maskImage=q<1?`linear-gradient(to top,#000 ${e-K}%,rgb(0 0 0/.8) ${e-K*.72}%,rgb(0 0 0/.5) ${e-K*.5}%,rgb(0 0 0/.2) ${e-K*.28}%,transparent ${e}%)`:"none";d.style.visibility=q>0?"":"hidden";
     $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;const c=$(".cap",d);c.style.opacity=1-cl((on[i+1]||0)/.22);c.style.transform=`translateY(${i?(1-q)*18:0}vh)`});
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
-  $("#nav").classList.toggle("weich",$(".info").getBoundingClientRect().top<vh*.02);
   $("#nav").classList.toggle("moved",scrollY>vh*.04);
-  $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*.5);
+  $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*(handy.matches?.95:.5));
   const li=at?.dataset.tone==="light";$("#nav").classList.toggle("light",li);fokus();
 }
 let tick=0;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;draw()})};
