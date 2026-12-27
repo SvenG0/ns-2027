@@ -184,7 +184,7 @@ form{position:relative;max-width:50vw}
  .cap{grid-template-columns:1fr}.cap h2{font-size:17vw}.cap .what{text-align:left}
  .info{display:block;padding-top:0;padding-bottom:clamp(28px,5vh,48px)}.list{margin-top:-4vw}
  .lemon{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .lemon img{position:static;height:126vw;object-position:66% 50%;-webkit-mask:linear-gradient(to top,transparent 7%,#000 34%);mask:linear-gradient(to top,transparent 7%,#000 34%)}
+ .lemon img{--aus:linear-gradient(to top,transparent 2%,rgb(0 0 0/.05) 8%,rgb(0 0 0/.15) 15%,rgb(0 0 0/.33) 24%,rgb(0 0 0/.56) 33%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.93) 51%,#000 60%);position:static;height:134vw;object-position:66% 50%;-webkit-mask:var(--aus);mask:var(--aus)}
  .row i{width:15px;height:15px}.row i::before,.row i::after{inset:7px 0}
  .row b{font-size:6.5vw}.row button{padding:5px 0}
  .grid{grid-template-columns:1fr}
@@ -243,25 +243,29 @@ form{z-index:2}
 @media(max-width:360px){:root:lang(fr) .pair img{--ph:112vw}}
 /* Nach dem Absenden braucht der Text mehr Platz, dafuer wird das Foto etwas niedriger */
 @media(max-width:760px),(max-aspect-ratio:1/1){:root:has(.fertig){--zeile:8vw}}
-/* Fragen -> Rueckmeldung: Bei den Fragen ist vom Foto noch nichts zu sehen. Erst wenn die Liste oben hinauslaeuft,
-   blendet es an seinem Platz als Ganzes auf (leichte Fahrt und Zoom). --kante: so weit reicht es ueber den Abschnitt hinauf. exit-crossing 0% = Abschnitt erreicht den oberen Rand */
+/* Fragen -> Rueckmeldung. exit-crossing 0% = der Abschnitt erreicht den oberen Rand */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference){
- .answer{--kante:40lvh;--zoom:1;--hoch:linear-gradient(to top,transparent,#000 22%,#000 88%,rgb(0 0 0/.5) 94%,transparent calc(100% - 3px));view-timeline:--antwort block;overflow:visible;overflow-x:clip;display:flow-root}
+ .answer{view-timeline:--antwort block;overflow:visible;overflow-x:clip;display:flow-root}
  .answer::before{display:none}
- .pair{top:calc(-1*var(--kante));padding-top:var(--kante);pointer-events:none;
-  -webkit-mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat;mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat}
- .pair img{clip-path:none;will-change:transform,opacity;transform-origin:50% 60%;animation:auftauchen linear both,aufhellen linear both;animation-timeline:--antwort,--antwort;animation-range:exit-crossing -100lvh exit-crossing 0%,exit-crossing -68lvh exit-crossing -26lvh}
- /* Am Computer steht das Foto der Fragen direkt darueber: es verblasst vorher */
- @media(min-width:761px){.info{view-timeline:--fragen block}.lemon img{animation:verblassen linear both;animation-timeline:--fragen;animation-range:exit 0% exit 38%}}
+ .pair{pointer-events:none}
+ .pair img{clip-path:none;will-change:transform,opacity;transform-origin:var(--um,50% 60%);animation:auftauchen linear both,aufhellen linear both;animation-timeline:--antwort,--antwort}
  @keyframes verblassen{to{opacity:0}}
- @keyframes aufhellen{from{opacity:0}50%{opacity:.55}to{opacity:1}}
- @keyframes auftauchen{from{transform:translate3d(0,-88lvh,0) scale(var(--zoom))}to{transform:none}}
+ @keyframes aufhellen{from{opacity:0}to{opacity:1}}
+ @keyframes auftauchen{from{transform:var(--start)}to{transform:none}}
 }
+/* Computer: das Dorf rechts verblasst, dann blendet das Paar an seinem Platz auf */
+@media(prefers-reduced-motion:no-preference) and (min-width:761px){
+ .answer{--kante:40lvh;--hoch:linear-gradient(to top,transparent,#000 22%,#000 88%,rgb(0 0 0/.5) 94%,transparent calc(100% - 3px))}
+ .pair{top:calc(-1*var(--kante));padding-top:var(--kante);-webkit-mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat;mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat}
+ .pair img{--start:translate3d(0,-88lvh,0);animation-range:exit-crossing -100lvh exit-crossing 0%,exit-crossing -64lvh exit-crossing -12lvh}
+ .info{view-timeline:--fragen block}.lemon img{animation:verblassen linear both;animation-timeline:--fragen;animation-range:exit 0% exit 42%}
+}
+/* Handy: das Foto folgt direkt auf die Liste, wird ueber fast einen ganzen Schirm heller,
+   und ein langer Verlauf (.pair::after) zieht sich dabei nach oben zurueck */
 @media(prefers-reduced-motion:no-preference) and (max-width:760px){
- .answer{--kante:36lvh;--zoom:1.14}
- .info{padding-bottom:calc(clamp(28px,5vh,48px) + 26lvh)}
- .pair{top:auto;margin-top:calc(-1*var(--kante))}
- .pair img{-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat;mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat}
+ .info{padding-bottom:3lvh}
+ .pair img{--um:50% 0;--start:translate3d(0,0,0) scale(1.08);animation-range:exit-crossing -100lvh exit-crossing 0%,exit-crossing -98lvh exit-crossing -34lvh;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat;mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat}
+ .pair::after{content:"";position:absolute;inset:0 0 auto;height:54lvh;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.96) 12%,rgb(64 38 44/.86) 26%,rgb(64 38 44/.68) 41%,rgb(64 38 44/.45) 56%,rgb(64 38 44/.24) 71%,rgb(64 38 44/.08) 86%,rgb(64 38 44/0));will-change:opacity;animation:verblassen linear both;animation-timeline:--antwort;animation-range:exit-crossing -62lvh exit-crossing -4lvh}
 }}
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
