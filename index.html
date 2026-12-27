@@ -34,12 +34,12 @@ a{color:inherit}
 .lang button{background:none;border:0;padding:10px 12px 10px 0;cursor:pointer;opacity:.6;font-size:18px}
 .lang button[aria-pressed=true]{opacity:1}
 .pill{display:inline-block;white-space:nowrap;background:var(--pa);color:var(--au);border:0;border-radius:99px;padding:12px 24px;text-decoration:none;cursor:pointer;font-size:19px;line-height:1.2}
-.pill:hover{background:var(--cr);color:var(--au)}
+@media(hover:hover){.pill:hover{background:var(--cr);color:var(--au)}}
 /* Knopf oben rechts: dezent, nur feine Linie und Hauch von Glas */
 .nav .pill::after{content:"";position:absolute;inset:-8px}
 .nav .pill{position:relative;background:rgb(64 38 44/.34);color:var(--pa);box-shadow:inset 0 0 0 1px rgb(253 251 248/.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:9px 18px;font-size:17px}
 .nav.light .pill{background:rgb(253 251 248/.45);color:var(--au);box-shadow:inset 0 0 0 1px rgb(64 38 44/.4)}
-.nav .pill:hover{background:var(--cr);color:var(--au);box-shadow:none}
+@media(hover:hover){.nav .pill:hover{background:var(--cr);color:var(--au);box-shadow:none}}
 
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .hero{height:632vh;background:var(--au)}
@@ -139,8 +139,9 @@ form{position:relative;max-width:50vw}
 .choice label{position:relative;cursor:pointer}
 .choice input{position:absolute;opacity:0;inset:0}
 .choice span{display:block;border:1px solid var(--pa);border-radius:99px;padding:.5em 1.2em;font-size:clamp(21px,2vw,30px);transition:.3s}
-.choice label:hover span{background:rgb(253 251 248/.14)}
-.choice input:checked+span{background:var(--cr);border-color:var(--cr);color:var(--au)}
+@media(hover:hover){.choice label:hover span{background:rgb(253 251 248/.1)}}
+.choice:has(:checked) input:not(:checked)+span{opacity:.5}
+.choice input:checked+span{box-shadow:inset 0 0 0 1px var(--pa)}
 .choice input:focus-visible+span{outline:2px solid var(--pa);outline-offset:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 40px;max-width:640px;padding:56px 0 40px}
 .grid label{display:block}.grid .wide{grid-column:1/-1}
@@ -162,9 +163,9 @@ form{position:relative;max-width:50vw}
  .row i{width:20px;height:20px}.row i::before,.row i::after{inset:9.5px 0}
  .row b{font-size:10.5vw}
  .grid{grid-template-columns:1fr}
- .answer{padding-top:0;min-height:100lvh}form{max-width:none;margin-top:-28vw}.by{margin-top:.9em}.choice{margin-top:1.3em}
+ .answer{padding-top:0;min-height:calc(100svh + 62px);padding-bottom:18px;scroll-margin-top:-80px}form{max-width:none;margin-top:-28vw}.by{margin-top:.9em}.choice{margin-top:1.3em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .pair img{position:static;width:111%;max-width:none;margin-left:-11%;height:147vw;object-position:50% 8%;-webkit-mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%);mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%)}
+ .pair img{position:static;width:111%;max-width:none;margin-left:-11%;height:max(120vw,calc(100svh - 119px + 13vw));object-position:50% 8%;-webkit-mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%);mask:linear-gradient(to top,transparent 4%,rgb(0 0 0/.3) 16%,rgb(0 0 0/.8) 30%,#000 42%)}
  .answer h2{font-size:16vw}
  .choice{gap:12px;max-width:none}.choice span{font-size:22px}
 }
@@ -355,7 +356,8 @@ addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);add
 /* Fotoposition neu setzen, sobald Safari die endgueltige Bildschirmhoehe kennt */
 if(window.ResizeObserver){const ro=new ResizeObserver(ask);ro.observe(stage);ro.observe(pan)}
 $$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-$$("[name=dabei]").forEach(r=>r.onchange=()=>{$("#more").classList.add("open");$("#more").classList.toggle("no",r.value==="nein")});
+$$("[name=dabei]").forEach(r=>r.onchange=()=>{const neu=!$("#more").classList.contains("open");$("#more").classList.add("open");
+ if(neu)setTimeout(()=>{const d=$("#more").getBoundingClientRect().top-innerHeight*.45;if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},350);$("#more").classList.toggle("no",r.value==="nein")});
 $("#form").onsubmit=e=>{e.preventDefault();$("#done").textContent=T[lang].done};
 setLang((navigator.language||"de").slice(0,2)==="fr"?"fr":(navigator.language||"de").slice(0,2)==="de"?"de":"en");
 </script>
