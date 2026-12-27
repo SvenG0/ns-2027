@@ -293,7 +293,7 @@ form{z-index:2}
  .js .row.an i{opacity:1}
  .js .fold p{padding:.5em 0 1.8em;max-width:none}
  .js .pair,.js .answer::before{display:none}
- .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px);background:none;scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px)}
+ .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px);background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
 }
 /* Wie bei .stage: nicht mit sticky festhalten, sonst malt Safari oben und unten einen Balken. Die Buehne reicht --over hinter die Uhr */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
