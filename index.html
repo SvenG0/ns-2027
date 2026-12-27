@@ -164,9 +164,10 @@ form{position:relative;max-width:50vw}
  .row i{width:20px;height:20px}.row i::before,.row i::after{inset:9.5px 0}
  .row b{font-size:10.5vw}
  .grid{grid-template-columns:1fr}
- .answer{padding-top:0;min-height:calc(100svh + 62px);padding-bottom:18px;scroll-margin-top:-80px}form{max-width:none;margin-top:-24px}.by{margin-top:.9em}.choice{margin-top:1.3em}
+ /* lvh statt svh: mit der Safari-Leiste oben ist der Schirm am Seitenende viel hoeher als am Anfang */
+ .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:18px;scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:-24px}.by{margin-top:.9em}.choice{margin-top:1.3em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
- .pair img{position:static;width:108.4%;max-width:none;margin-left:-8.4%;height:max(118vw,calc(100svh - 95px - 15vw));object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
+ .pair img{--ph:max(118vw,calc(100lvh - 135px - 15vw));--pw:max(108.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
  .answer h2{font-size:16vw}
  .choice{gap:12px;max-width:none}.choice span{font-size:22px}
 }
@@ -194,13 +195,18 @@ form{z-index:2}
 /* Safari am iPhone faerbt unten einen Balken ein, sobald eine Flaeche mit position:sticky den Rand beruehrt.
    Deshalb haelt am Handy eine Scroll-Animation die Buehnen fest; sie reichen --under weit hinter die Leiste. */
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
- :root{--under:120px}
+ /* --over: die Buehnen reichen oben so weit hinter Uhr und Adressleiste */
+ :root{--under:120px;--over:120px}
  .hero{--h:502vh;position:relative}.days{--h:472vh}
  .hero,.days{view-timeline:--buehne block}.hero{overflow:clip}
- .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
+ .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under) + var(--over));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
+ .hero .stage{top:calc(-1*var(--over))}.pan,.title{top:var(--over)}.come{top:calc(50% + var(--over)/2)}
+ .title::before{box-shadow:0 calc(-1*var(--over)) 0 var(--au)}
+ .days .stage{animation-name:halten-tage;animation-range-start:exit-crossing var(--over)}
  .hero .stage::before{display:none}
  .cap{bottom:calc(3vh + var(--bar) + var(--under))}.where{padding-bottom:calc(3vh + var(--bar) + var(--under))}
  .day img{height:calc(100% - 13vh - var(--bar) - var(--under))}
+ @keyframes halten-tage{to{transform:translate3d(0,calc(var(--h) - 100lvh - var(--over)),0)}}
  @keyframes halten{to{transform:translate3d(0,calc(var(--h) - 100lvh),0)}}
 }}
 
@@ -335,7 +341,7 @@ function setLang(l){
 const hero=$(".hero"),stage=$(".stage"),pan=$(".pan"),title=$(".title"),veil=$(".veil"),dawn=$(".dawn"),where=$(".where"),days=$(".days"),day=$$(".day");
 function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle("on",p*w.length>i+.2))}
 function draw(){
-  const under=parseFloat(getComputedStyle(stage).getPropertyValue("--under"))||0,vh=stage.offsetHeight-under,horizon=+getComputedStyle(pan).getPropertyValue("--at"),end=+getComputedStyle(pan).getPropertyValue("--end"),k=4/Math.max(1,hero.offsetHeight/vh-2.32);
+  const px=v=>parseFloat(getComputedStyle(stage).getPropertyValue(v))||0,vh=stage.offsetHeight-px("--under")-px("--over"),horizon=+getComputedStyle(pan).getPropertyValue("--at"),end=+getComputedStyle(pan).getPropertyValue("--end"),k=4/Math.max(1,hero.offsetHeight/vh-2.32);
   const s=-hero.getBoundingClientRect().top/vh*k;let p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=horizon-.647*ph,y1=end-ph;
   pan.style.transform=`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.45)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`;
   const out=cl(p/.3);title.style.transform=`translate3d(0,${-out*vh*.45}px,0)`;title.style.opacity=1-cl((out-.35)/.6);title.style.visibility=out>=1?"hidden":"";
