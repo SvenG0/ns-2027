@@ -243,22 +243,22 @@ form{z-index:2}
 @media(max-width:360px){:root:lang(fr) .pair img{--ph:112vw}}
 /* Nach dem Absenden braucht der Text mehr Platz, dafuer wird das Foto etwas niedriger */
 @media(max-width:760px),(max-aspect-ratio:1/1){:root:has(.fertig){--zeile:8vw}}
-/* Fragen -> Rueckmeldung: wie bei den Tagen. Das Foto steht schon an seinem Platz (leichte Fahrt und Zoom),
-   eine weiche Kante (--kante hoch) gibt es von unten frei. exit-crossing 0% = Abschnitt erreicht den oberen Rand */
+/* Fragen -> Rueckmeldung: Bei den Fragen ist vom Foto noch nichts zu sehen. Erst wenn die Liste oben hinauslaeuft,
+   blendet es an seinem Platz als Ganzes auf (leichte Fahrt und Zoom). --kante: so weit reicht es ueber den Abschnitt hinauf. exit-crossing 0% = Abschnitt erreicht den oberen Rand */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference){
  .answer{--kante:40lvh;--zoom:1;--hoch:linear-gradient(to top,transparent,#000 22%,#000 88%,rgb(0 0 0/.5) 94%,transparent calc(100% - 3px));view-timeline:--antwort block;overflow:visible;overflow-x:clip;display:flow-root}
  .answer::before{display:none}
  .pair{top:calc(-1*var(--kante));padding-top:var(--kante);pointer-events:none;
-  -webkit-mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.05) calc(var(--kante)*.18),rgb(0 0 0/.2) calc(var(--kante)*.36),rgb(0 0 0/.5) calc(var(--kante)*.58),rgb(0 0 0/.8) calc(var(--kante)*.78),rgb(0 0 0/.95) calc(var(--kante)*.92),#000 var(--kante)) no-repeat;
-  mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.05) calc(var(--kante)*.18),rgb(0 0 0/.2) calc(var(--kante)*.36),rgb(0 0 0/.5) calc(var(--kante)*.58),rgb(0 0 0/.8) calc(var(--kante)*.78),rgb(0 0 0/.95) calc(var(--kante)*.92),#000 var(--kante)) no-repeat}
- .pair img{clip-path:none;will-change:transform;transform-origin:50% 60%;animation:auftauchen linear both;animation-timeline:--antwort;animation-range:exit-crossing -100lvh exit-crossing 0%}
+  -webkit-mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat;mask:linear-gradient(to bottom,transparent,rgb(0 0 0/.16) 4lvh,rgb(0 0 0/.5) 8lvh,rgb(0 0 0/.84) 12lvh,#000 16lvh) no-repeat}
+ .pair img{clip-path:none;will-change:transform,opacity;transform-origin:50% 60%;animation:auftauchen linear both,aufhellen linear both;animation-timeline:--antwort,--antwort;animation-range:exit-crossing -100lvh exit-crossing 0%,exit-crossing -68lvh exit-crossing -26lvh}
  /* Am Computer steht das Foto der Fragen direkt darueber: es verblasst vorher */
- @media(min-width:761px){.info{view-timeline:--fragen block}.lemon img{animation:verblassen linear both;animation-timeline:--fragen;animation-range:exit 0% exit 50%}}
+ @media(min-width:761px){.info{view-timeline:--fragen block}.lemon img{animation:verblassen linear both;animation-timeline:--fragen;animation-range:exit 0% exit 38%}}
  @keyframes verblassen{to{opacity:0}}
+ @keyframes aufhellen{from{opacity:0}50%{opacity:.55}to{opacity:1}}
  @keyframes auftauchen{from{transform:translate3d(0,-88lvh,0) scale(var(--zoom))}to{transform:none}}
 }
 @media(prefers-reduced-motion:no-preference) and (max-width:760px){
- .answer{--kante:46lvh;--zoom:1.14}
+ .answer{--kante:36lvh;--zoom:1.14}
  .info{padding-bottom:calc(clamp(28px,5vh,48px) + 26lvh)}
  .pair{top:auto;margin-top:calc(-1*var(--kante))}
  .pair img{-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat;mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat}
