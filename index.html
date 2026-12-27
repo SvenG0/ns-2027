@@ -40,6 +40,10 @@ a{color:inherit}
 .nav.light .pill{background:rgb(253 251 248/.45);color:var(--au);box-shadow:inset 0 0 0 1px rgb(64 38 44/.4)}
 @media(hover:hover){.nav .pill:hover{background:var(--cr);color:var(--au);box-shadow:none}}
 
+/* Sprachen und Knopf in der Schrift der Namen (Josefin Sans). Die Schrift sitzt hoch in der Zeile, daher oben 3px mehr */
+.nav .lang button,.nav .pill{font-family:"Josefin Sans",sans-serif;font-weight:300;line-height:1.2}
+.nav .lang button{font-size:16px;letter-spacing:.12em;padding:12px 12px 8px 0}.nav .lang button[aria-pressed=false]{opacity:.72}
+.nav .pill{font-size:14px;letter-spacing:.06em;padding:9px 14px 6px}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .hero{height:632vh;background:var(--au)}
 .pan{position:absolute;top:0;left:50%;width:max(100vw,122vh);max-width:none;transform:translate3d(-50%,0,0);will-change:transform}
@@ -229,7 +233,7 @@ html:not(.js) :is(.lang,.more){display:none}
   <div class="lang" role="group" aria-label="Sprache">
     <button data-lang="de" aria-pressed="true">DE</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="fr" aria-pressed="false">FR</button>
   </div>
-  <a class="pill" href="#antwort" data-t="rsvp">Seid ihr dabei?</a>
+  <a class="pill" href="#antwort" data-t="rsvp">Antworten</a>
 </header>
 
 <main>
@@ -297,14 +301,14 @@ Mitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ei
 </section>
 </main>
 <script>const T={
-de:{date:"15.–17. Oktober 2027",rsvp:"Seid ihr dabei?",come:"Wir heiraten in der Toskana",
+de:{date:"15.–17. Oktober 2027",rsvp:"Antworten",come:"Wir heiraten in der Toskana",
 lead:"Ein kleines Dorf auf den Hügeln zwischen Florenz und Siena, umgeben von Weinbergen und Olivenhainen. Hier feiern wir das ganze Wochenende mit euch.",map:"Auf der Karte ansehen",
 n1:"Freitag",d1:"15. Oktober",w1:"Anreise und Pizza-Party",n2:"Samstag",d2:"16. Oktober",w2:"Freie Trauung und Party",n3:"Sonntag",d3:"17. Oktober",w3:"Gemeinsames Frühstück und Abreise",
 info:[["Übernachtung","Wir schlafen alle in der Tenuta. Eure Zimmer sind von Freitag bis Sonntag organisiert, ihr müsst nichts selbst buchen.\n[Info zu den Zimmerkosten folgt]"],["Anreise","Florenz (FLR): rund 45 Minuten mit dem Auto.\nPisa (PSA): rund anderthalb Stunden mit dem Auto.\nBahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.\n[Infos zu Parken und Shuttle folgen]"],["Dresscode","[Dresscode folgt]\nMitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ein."],["Geschenke","[Geschenkewunsch folgt]"],["Begleitung","[Antwort folgt]"],["Kinder","[Antwort folgt]"],["Fragen","[Name und Telefon oder E-Mail folgen]"]],
 joy:"Wir freuen uns auf euch!",ask:"Seid ihr dabei?",by:"Bitte gebt uns bis zum 29. Januar 2027 Bescheid.",yes:"Ja",no:"Nein",
 f1:"Namen aller Personen",f2:"E-Mail oder Telefon",f4:"Anzahl Erwachsene",f5:"Kinder: Anzahl und Alter",f6:"Bleibt ihr beide Nächte?",f7:"Allergien und Essenswünsche",f8:"Wie reist ihr an?",f9:"Nachricht an uns",
 nights:["Ja, Freitag bis Sonntag","Nur Samstag auf Sonntag","Anders"],travel:["Weiß ich noch nicht","Flugzeug","Auto","Bahn"],send:"Absenden",privacy:"Eure Angaben nutzen wir nur, um unser Hochzeitswochenende zu planen.",done:"Das ist eine Vorschau. Es wurde nichts gesendet."},
-en:{date:"15–17 October 2027",rsvp:"RSVP",come:"We’re getting married in Tuscany",
+en:{date:"15–17 October 2027",rsvp:"Reply",come:"We’re getting married in Tuscany",
 lead:"A small village in the hills between Florence and Siena, surrounded by vineyards and olive groves. This is where we’ll celebrate with you all weekend.",map:"View on the map",
 n1:"Friday",d1:"15 October",w1:"Arrival and pizza party",n2:"Saturday",d2:"16 October",w2:"Wedding ceremony and party",n3:"Sunday",d3:"17 October",w3:"Breakfast together and departure",
 info:[["Accommodation","We are all staying at the Tenuta. Your rooms are arranged from Friday to Sunday. There is nothing you need to book.\n[Room cost details to follow]"],["Travel","Florence (FLR): about 45 minutes by car.\nPisa (PSA): about an hour and a half by car.\nTrain: to Poggibonsi–San Gimignano, then by taxi.\n[Parking and shuttle details to follow]"],["Dress code","[Dress code to follow]\nMid-October evenings can be cool. Pack a jacket or a shawl."],["Gifts","[Gift wishes to follow]"],["Plus-ones","[Answer to follow]"],["Children","[Answer to follow]"],["Questions","[Name and phone or email to follow]"]],
