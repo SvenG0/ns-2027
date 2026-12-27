@@ -50,7 +50,7 @@ a{color:inherit}
 .title>*{animation:up 1.3s cubic-bezier(.16,1,.3,1) both}
 /* Startseite: Schrift oben auf ruhigem Grund, Foto darunter frei */
 /* --at: Hoehe des Horizonts auf der Startseite, --end: Unterkante des Fotos bei "Wir heiraten in der Toskana" (Anteil der Schirmhoehe) */
-.pan{--at:.76;--end:1;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
+.pan{--at:.64;--end:1;-webkit-mask:linear-gradient(transparent,#000 9%);mask:linear-gradient(transparent,#000 9%)}
 /* Aubergine hinter der Schrift; verschwindet mit dem Titel und gibt den Himmel frei */
 .title::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--au) 44%,rgb(64 38 44/.86) 53%,rgb(64 38 44/.5) 62%,rgb(64 38 44/.18) 71%,transparent 80%)}
 .title{padding-top:clamp(76px,11vh,120px)}
@@ -63,12 +63,13 @@ a{color:inherit}
 .title .foot{display:flex;justify-content:space-between;gap:1em;margin-top:.7em;font-family:var(--head);font-size:clamp(26px,2.7vw,56px);letter-spacing:.035em;word-spacing:.08em;line-height:1.2;animation-delay:.45s}
 .foot h1{font:inherit;letter-spacing:inherit;line-height:inherit;margin:0;white-space:nowrap}
 @media(max-width:760px),(max-aspect-ratio:1/1){
- .pan{--at:.76;--end:.95;width:max(100vw,108vh);-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.3) 5%,rgb(0 0 0/.8) 12%,#000 18%,#000 91%,transparent);mask:linear-gradient(to top,transparent,rgb(0 0 0/.3) 5%,rgb(0 0 0/.8) 12%,#000 18%,#000 91%,transparent)}
+ .pan{--at:.69;--end:.89;width:max(100vw,152vh);-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.3) 3%,rgb(0 0 0/.8) 7%,#000 11%,#000 91%,transparent);mask:linear-gradient(to top,transparent,rgb(0 0 0/.3) 3%,rgb(0 0 0/.8) 7%,#000 11%,#000 91%,transparent)}
  .title::before{background:linear-gradient(var(--au) 60%,rgb(64 38 44/.86) 65%,rgb(64 38 44/.5) 71%,rgb(64 38 44/.18) 77%,transparent 83%)}
  .title .std{font-size:min(32.5vw,17.8vh);line-height:.76;white-space:normal}
  .std span{display:table}
  .title .foot{display:block;margin-top:.7em;font-size:min(7.4vw,4.4vh)}
 }
+@media(min-width:600px) and (max-aspect-ratio:1/1){.pan{--end:.98}}
 /* Namen und Datum: Josefin Sans Light, gesperrt; am Handy buendig mit DATE */
 .title .foot{font-family:"Josefin Sans",sans-serif;font-weight:300;line-height:1.5;align-items:baseline}
 .title .foot h1,.title .foot p{word-spacing:-.12em}
@@ -333,7 +334,7 @@ function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle(
 function draw(){
   const under=parseFloat(getComputedStyle(stage).getPropertyValue("--under"))||0,vh=stage.offsetHeight-under,horizon=+getComputedStyle(pan).getPropertyValue("--at"),end=+getComputedStyle(pan).getPropertyValue("--end"),k=4/Math.max(1,hero.offsetHeight/vh-2.32);
   const s=-hero.getBoundingClientRect().top/vh*k;let p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=horizon-.647*ph,y1=end-ph;
-  pan.style.transform=`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.72)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`;
+  pan.style.transform=`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.45)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`;
   const out=cl(p/.3);title.style.transform=`translate3d(0,${-out*vh*.45}px,0)`;title.style.opacity=1-cl((out-.35)/.6);title.style.visibility=out>=1?"hidden":"";
   veil.style.opacity=.62*cl((p-.55)/.2)+.38*ease(cl((s-2.45)/.45));words(".come",cl((p-.6)/.26));$(".come").style.opacity=1-cl((s-2.5)/.3);
   const d=ease(cl((s-2.8)/.6));dawn.style.opacity=d;dawn.style.transform=`scale(${1.14-.14*ease(cl((s-2.6)/1.6))})`;
