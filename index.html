@@ -272,22 +272,35 @@ form{z-index:2}
  .js .dawn{inset:0 0 auto;height:auto;aspect-ratio:2200/2518}
  .js .where{background:linear-gradient(to top,rgb(64 38 44/.9),rgb(64 38 44/.45) 14%,transparent 34%),radial-gradient(75% 105% at 0 100%,rgb(64 38 44/.94),rgb(64 38 44/.78) 38%,rgb(64 38 44/.34) 70%,transparent)}
 }
-/* Fragen am Handy: das Foto bleibt stehen, die Woerter gleiten gross darueber (site.js: fokus) */
+/* Fragen am Handy: das Foto bleibt stehen, die Woerter gleiten darueber (site.js: fokus).
+   Danach blendet das Paar direkt ueber das Dorf, ohne leere Flaeche dazwischen */
 @media(max-width:760px){
- .js .info{padding-bottom:12lvh}
+ .js{--ueber:72lvh}
+ .js .info{padding-bottom:0}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
- .js .lemon img{height:100%;object-position:33% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.1) 5%,rgb(0 0 0/.34) 11%,rgb(0 0 0/.66) 17%,rgb(0 0 0/.9) 23%,#000 29%);-webkit-mask:var(--aus);mask:var(--aus)}
+ .js .lemon img{height:100%;object-position:33% 50%;-webkit-mask:none;mask:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
  .js .lemon::after{z-index:2}
- .js .list{z-index:3;margin-top:-6vh}
- .js .row b,.js .row.open b,.js .row button:hover b{font-size:14vw;line-height:1.1;white-space:nowrap;color:var(--pa);transform:none}
- .js:lang(en) .row b{font-size:11.8vw}.js:lang(fr) .row b{font-size:10.4vw}
- .js .row button{padding:.8vh 0;gap:14px;-webkit-tap-highlight-color:transparent}
+ .js .list{z-index:3;margin-top:-6vh;padding-bottom:calc(var(--ueber) + 4lvh)}
+ .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
+ .js:lang(fr) .row b{font-size:8.8vw}
+ .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
  .js .row b,.js .row i{transition:opacity .4s,transform .5s}
- .js .row b{opacity:.34}.js .row.an b{opacity:1}
- .js .row i{width:19px;height:19px;opacity:0}.js .row i::before,.js .row i::after{inset:9px 0}
+ .js .row b{opacity:.45}.js .row.an b{opacity:1}
+ .js .row i{width:15px;height:15px;opacity:0}.js .row i::before,.js .row i::after{inset:7px 0}
  .js .row.an i{opacity:1}
- .js .fold p{padding:.5em 0 2em;max-width:none}
+ .js .fold p{padding:.5em 0 1.8em;max-width:none}
+ /* Paar: oben und unten lange, weiche Kanten; das Aubergine kommt erst unter dem schon sichtbaren Foto dazu */
+ .js .answer{margin-top:calc(-1*var(--ueber));background:linear-gradient(to bottom,rgb(64 38 44/0) 2lvh,rgb(64 38 44/.14) 7lvh,rgb(64 38 44/.42) 13lvh,rgb(64 38 44/.76) 19lvh,rgb(64 38 44/.95) 25lvh,rgb(64 38 44) 30lvh)}
+ .js .answer::before,.js .pair::after{display:none}
+ .js .answer>*{position:relative;z-index:1}.js .answer>.pair{z-index:0;margin-bottom:-8lvh}
+ .js .pair img{height:calc(var(--ph) + 8lvh);animation:none;transform:none;clip-path:none;will-change:auto;
+  --oben:linear-gradient(to bottom,transparent 4px,rgb(0 0 0/.05) 3lvh,rgb(0 0 0/.18) 7lvh,rgb(0 0 0/.4) 12lvh,rgb(0 0 0/.66) 17lvh,rgb(0 0 0/.88) 22lvh,#000 28lvh);
+  --unten:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 10%,rgb(0 0 0/.35) 15%,rgb(0 0 0/.58) 20%,rgb(0 0 0/.8) 26%,rgb(0 0 0/.94) 32%,#000 38%);
+  -webkit-mask:var(--oben) no-repeat,var(--unten) no-repeat;-webkit-mask-composite:source-in;mask:var(--oben) no-repeat,var(--unten) no-repeat;mask-composite:intersect}
+ /* weicher Auslauf unter der Browserleiste statt einer harten Kante */
+ .js .nav::before{content:"";position:absolute;inset:0 0 auto;height:17vh;z-index:-1;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.9) 14%,rgb(64 38 44/.7) 30%,rgb(64 38 44/.45) 48%,rgb(64 38 44/.22) 66%,rgb(64 38 44/.07) 84%,rgb(64 38 44/0))}
+ .js .nav.weich::before{opacity:1}
 }
 
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
@@ -457,11 +470,11 @@ function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle(
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)");
 function fokus(){
   if(!handy.matches)return;const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const b=l.getBoundingClientRect(),ende=$(".info").getBoundingClientRect().bottom,offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
+  const b={top:l.getBoundingClientRect().top,height:r.at(-1).getBoundingClientRect().bottom-l.getBoundingClientRect().top},paar=$(".answer").getBoundingClientRect().top,offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const d=Math.max(cl((H*.98-b.top)/(H*.4))*(auf>=0?.88:.8),cl((H*1.16-ende)/(H*.24)));
+  const d=Math.max(cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),cl((H*.42-paar)/(H*.36)));
   $(".lemon").style.setProperty("--d",d.toFixed(3))}
 new ResizeObserver(()=>fokus()).observe($("#list"));
 function draw(){
@@ -482,6 +495,7 @@ function draw(){
     d.style.webkitMaskImage=d.style.maskImage=q<1?`linear-gradient(to top,#000 ${e-K}%,rgb(0 0 0/.8) ${e-K*.72}%,rgb(0 0 0/.5) ${e-K*.5}%,rgb(0 0 0/.2) ${e-K*.28}%,transparent ${e}%)`:"none";d.style.visibility=q>0?"":"hidden";
     $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;const c=$(".cap",d);c.style.opacity=1-cl((on[i+1]||0)/.22);c.style.transform=`translateY(${i?(1-q)*18:0}vh)`});
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
+  $("#nav").classList.toggle("weich",$(".info").getBoundingClientRect().top<vh*.02);
   $("#nav").classList.toggle("moved",scrollY>vh*.04);
   $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*.5);
   const li=at?.dataset.tone==="light";$("#nav").classList.toggle("light",li);fokus();
