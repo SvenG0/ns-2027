@@ -151,7 +151,8 @@ form{position:relative;max-width:50vw}
 .grid label{display:block}.grid .wide{grid-column:1/-1}
 .grid input,.grid select,.grid textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--pa);border-radius:0;padding:10px 0 6px;font-size:19px;resize:vertical;outline-offset:6px;appearance:none}
 .grid option{color:var(--au)}
-.no .ok{display:none}
+.nur-nein,.grid .kind{display:none}.mit-kind .grid .kind{display:block}.no .nur-nein{display:inline}.no .ok,.no .grid .ok{display:none}
+.grid select{cursor:pointer;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23FDFBF8'/%3E%3C/svg%3E") right 2px center/14px 8px no-repeat}
 .big{font-size:18px;padding:18px 36px 14px}
 .note{margin-top:1.4em;max-width:30em}.done{color:var(--cr);margin-top:.8em;min-height:1.4em}
 
@@ -273,8 +274,7 @@ html:not(.js) :is(.lang,.more){display:none}
 [Info zu den Zimmerkosten folgt]</p></div></div></div><div class="row open"><h3><b>Anreise</b></h3><div class="fold"><div><p>Florenz (FLR): rund 45 Minuten mit dem Auto.
 Pisa (PSA): rund anderthalb Stunden mit dem Auto.
 Bahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.
-[Infos zu Parken und Shuttle folgen]</p></div></div></div><div class="row open"><h3><b>Dresscode</b></h3><div class="fold"><div><p>[Dresscode folgt]
-Mitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ein.</p></div></div></div><div class="row open"><h3><b>Geschenke</b></h3><div class="fold"><div><p>[Geschenkewunsch folgt]</p></div></div></div><div class="row open"><h3><b>Begleitung</b></h3><div class="fold"><div><p>[Antwort folgt]</p></div></div></div><div class="row open"><h3><b>Kinder</b></h3><div class="fold"><div><p>[Antwort folgt]</p></div></div></div><div class="row open"><h3><b>Fragen</b></h3><div class="fold"><div><p>[Name und Telefon oder E-Mail folgen]</p></div></div></div></div>
+[Infos zu Parken und Shuttle folgen]</p></div></div></div><div class="row open"><h3><b>Geschenke</b></h3><div class="fold"><div><p>[Geschenkewunsch folgt]</p></div></div></div><div class="row open"><h3><b>Kinder</b></h3><div class="fold"><div><p>[Antwort folgt]</p></div></div></div><div class="row open"><h3><b>Fragen</b></h3><div class="fold"><div><p>[Name und Telefon oder E-Mail folgen]</p></div></div></div></div>
 </section>
 
 <section class="answer" id="antwort" data-tone="dark">
@@ -288,13 +288,12 @@ Mitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ei
     </fieldset>
     <div class="more" id="more"><div>
       <div class="grid">
-        <label class="wide"><span data-t="f1">Namen aller Personen</span><input name="namen" autocomplete="name"></label>
-        <label class="wide"><span data-t="f2">E-Mail oder Telefon</span><input name="kontakt"></label>
-        <label class="ok"><span data-t="f4">Anzahl Erwachsene</span><input name="erwachsene" type="number" min="1" inputmode="numeric"></label>
-        <label class="ok"><span data-t="f5">Kinder: Anzahl und Alter</span><input name="kinder"></label>
-        <label class="ok"><span data-t="f6">Bleibt ihr beide Nächte?</span><select name="naechte" data-opts="nights"><option>Ja, Freitag bis Sonntag</option><option>Nur Samstag auf Sonntag</option><option>Anders</option></select></label>
-        <label class="ok"><span data-t="f8">Wie reist ihr an?</span><select name="anreise" data-opts="travel"><option>Weiß ich noch nicht</option><option>Flugzeug</option><option>Auto</option><option>Bahn</option></select></label>
-        <label class="ok wide"><span data-t="f7">Allergien und Essenswünsche</span><input name="essen"></label>
+        <label class="wide"><span class="ok" data-t="f1">Namen aller Erwachsenen</span><span class="nur-nein" data-t="f1n">Eure Namen</span><input name="namen" autocomplete="name"></label>
+        <label class="wide ok"><span data-t="f2">E-Mail oder Telefon</span><input name="kontakt"></label>
+        <label class="wide ok"><span data-t="f4">Kommen Kinder mit?</span><select name="kinder" data-opts="kids"><option>Nein</option><option>Ja</option></select></label>
+        <label class="wide kind ok"><span data-t="f5">Namen und Alter der Kinder</span><input name="kindernamen"></label>
+        <label class="wide kind ok"><span data-t="f6">Braucht ihr ein Kinderbett?</span><select name="kinderbett" data-opts="beds"><option>Nein</option><option>Babybett</option><option>Zusatzbett</option><option>Beides</option></select></label>
+        <label class="wide ok"><span data-t="f7">Allergien und Essenswünsche</span><input name="essen"></label>
         <label class="wide"><span data-t="f9">Nachricht an uns</span><textarea name="nachricht" rows="2"></textarea></label>
       </div>
       <button class="pill big" data-t="send">Absenden</button>
@@ -308,24 +307,24 @@ Mitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ei
 de:{date:"15.–17. Oktober 2027",rsvp:"Antworten",come:"Wir heiraten in der Toskana",
 lead:"Ein kleines Dorf auf den Hügeln zwischen Florenz und Siena, umgeben von Weinbergen und Olivenhainen. Hier feiern wir das ganze Wochenende mit euch.",map:"Auf der Karte ansehen",
 n1:"Freitag",d1:"15. Oktober",w1:"Anreise und Pizza-Party",n2:"Samstag",d2:"16. Oktober",w2:"Freie Trauung und Party",n3:"Sonntag",d3:"17. Oktober",w3:"Gemeinsames Frühstück und Abreise",
-info:[["Übernachtung","Wir schlafen alle in der Tenuta. Eure Zimmer sind von Freitag bis Sonntag organisiert, ihr müsst nichts selbst buchen.\n[Info zu den Zimmerkosten folgt]"],["Anreise","Florenz (FLR): rund 45 Minuten mit dem Auto.\nPisa (PSA): rund anderthalb Stunden mit dem Auto.\nBahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.\n[Infos zu Parken und Shuttle folgen]"],["Dresscode","[Dresscode folgt]\nMitte Oktober können die Abende kühl werden. Packt eine Jacke oder ein Tuch ein."],["Geschenke","[Geschenkewunsch folgt]"],["Begleitung","[Antwort folgt]"],["Kinder","[Antwort folgt]"],["Fragen","[Name und Telefon oder E-Mail folgen]"]],
+info:[["Übernachtung","Wir schlafen alle in der Tenuta. Eure Zimmer sind von Freitag bis Sonntag organisiert, ihr müsst nichts selbst buchen.\n[Info zu den Zimmerkosten folgt]"],["Anreise","Florenz (FLR): rund 45 Minuten mit dem Auto.\nPisa (PSA): rund anderthalb Stunden mit dem Auto.\nBahn: bis Poggibonsi–San Gimignano, von dort mit dem Taxi.\n[Infos zu Parken und Shuttle folgen]"],["Geschenke","[Geschenkewunsch folgt]"],["Kinder","[Antwort folgt]"],["Fragen","[Name und Telefon oder E-Mail folgen]"]],
 joy:"Wir freuen uns auf euch!",ask:"Seid ihr dabei?",by:"Bitte gebt uns bis zum 29. Januar 2027 Bescheid.",yes:"Ja",no:"Nein",
-f1:"Namen aller Personen",f2:"E-Mail oder Telefon",f4:"Anzahl Erwachsene",f5:"Kinder: Anzahl und Alter",f6:"Bleibt ihr beide Nächte?",f7:"Allergien und Essenswünsche",f8:"Wie reist ihr an?",f9:"Nachricht an uns",
-nights:["Ja, Freitag bis Sonntag","Nur Samstag auf Sonntag","Anders"],travel:["Weiß ich noch nicht","Flugzeug","Auto","Bahn"],send:"Absenden",privacy:"Eure Angaben nutzen wir nur, um unser Hochzeitswochenende zu planen.",done:"Das ist eine Vorschau. Es wurde nichts gesendet."},
+f1:"Namen aller Erwachsenen",f1n:"Eure Namen",f2:"E-Mail oder Telefon",f4:"Kommen Kinder mit?",f5:"Namen und Alter der Kinder",f6:"Braucht ihr ein Kinderbett?",f7:"Allergien und Essenswünsche",f9:"Nachricht an uns",
+kids:["Nein","Ja"],beds:["Nein","Babybett","Zusatzbett","Beides"],send:"Absenden",privacy:"Eure Angaben nutzen wir nur, um unser Hochzeitswochenende zu planen.",done:"Das ist eine Vorschau. Es wurde nichts gesendet."},
 en:{date:"15–17 October 2027",rsvp:"Reply",come:"We’re getting married in Tuscany",
 lead:"A small village in the hills between Florence and Siena, surrounded by vineyards and olive groves. This is where we’ll celebrate with you all weekend.",map:"View on the map",
 n1:"Friday",d1:"15 October",w1:"Arrival and pizza party",n2:"Saturday",d2:"16 October",w2:"Wedding ceremony and party",n3:"Sunday",d3:"17 October",w3:"Breakfast together and departure",
-info:[["Accommodation","We are all staying at the Tenuta. Your rooms are arranged from Friday to Sunday. There is nothing you need to book.\n[Room cost details to follow]"],["Travel","Florence (FLR): about 45 minutes by car.\nPisa (PSA): about an hour and a half by car.\nTrain: to Poggibonsi–San Gimignano, then by taxi.\n[Parking and shuttle details to follow]"],["Dress code","[Dress code to follow]\nMid-October evenings can be cool. Pack a jacket or a shawl."],["Gifts","[Gift wishes to follow]"],["Plus-ones","[Answer to follow]"],["Children","[Answer to follow]"],["Questions","[Name and phone or email to follow]"]],
+info:[["Accommodation","We are all staying at the Tenuta. Your rooms are arranged from Friday to Sunday. There is nothing you need to book.\n[Room cost details to follow]"],["Travel","Florence (FLR): about 45 minutes by car.\nPisa (PSA): about an hour and a half by car.\nTrain: to Poggibonsi–San Gimignano, then by taxi.\n[Parking and shuttle details to follow]"],["Gifts","[Gift wishes to follow]"],["Children","[Answer to follow]"],["Questions","[Name and phone or email to follow]"]],
 joy:"We can’t wait to see you!",ask:"Will you join us?",by:"Please let us know by 29 January 2027.",yes:"Yes",no:"No",
-f1:"Names of everyone in your party",f2:"Email or phone",f4:"Number of adults",f5:"Children: number and ages",f6:"Will you stay both nights?",f7:"Allergies and dietary needs",f8:"How will you travel?",f9:"A message for us",
-nights:["Yes, Friday to Sunday","Saturday to Sunday only","Other"],travel:["Don’t know yet","Plane","Car","Train"],send:"Send",privacy:"We will only use your details to plan our wedding weekend.",done:"This is a preview. Nothing was sent."},
+f1:"Names of all adults",f1n:"Your names",f2:"Email or phone",f4:"Are you bringing children?",f5:"Children’s names and ages",f6:"Do you need a children’s bed?",f7:"Allergies and dietary needs",f9:"A message for us",
+kids:["No","Yes"],beds:["No","Cot","Extra bed","Both"],send:"Send",privacy:"We will only use your details to plan our wedding weekend.",done:"This is a preview. Nothing was sent."},
 fr:{date:"15–17 octobre 2027",rsvp:"Répondre",come:"Nous nous marions en Toscane",
 lead:"Un petit village sur les collines entre Florence et Sienne, entouré de vignes et d’oliveraies. C’est ici que nous ferons la fête avec vous tout le week-end.",map:"Voir sur la carte",
 n1:"Vendredi",d1:"15 octobre",w1:"Arrivée et soirée pizza",n2:"Samedi",d2:"16 octobre",w2:"Cérémonie laïque et fête",n3:"Dimanche",d3:"17 octobre",w3:"Petit-déjeuner tous ensemble et départ",
-info:[["Hébergement","Nous dormons tous à la Tenuta. Vos chambres sont organisées du vendredi au dimanche, vous n’avez rien à réserver.\n[Infos sur le prix des chambres à venir]"],["Trajet","Florence (FLR) : environ 45 minutes en voiture.\nPise (PSA) : environ une heure et demie en voiture.\nTrain : jusqu’à Poggibonsi–San Gimignano, puis en taxi.\n[Infos parking et navette à venir]"],["Dress code","[Dress code à venir]\nMi-octobre, les soirées peuvent être fraîches. Prévoyez une veste ou un châle."],["Cadeaux","[Idées cadeaux à venir]"],["Accompagné ?","[Réponse à venir]"],["Enfants","[Réponse à venir]"],["Questions","[Nom et téléphone ou e-mail à venir]"]],
+info:[["Hébergement","Nous dormons tous à la Tenuta. Vos chambres sont organisées du vendredi au dimanche, vous n’avez rien à réserver.\n[Infos sur le prix des chambres à venir]"],["Trajet","Florence (FLR) : environ 45 minutes en voiture.\nPise (PSA) : environ une heure et demie en voiture.\nTrain : jusqu’à Poggibonsi–San Gimignano, puis en taxi.\n[Infos parking et navette à venir]"],["Cadeaux","[Idées cadeaux à venir]"],["Enfants","[Réponse à venir]"],["Questions","[Nom et téléphone ou e-mail à venir]"]],
 joy:"Nous avons hâte de vous voir !",ask:"Serez-vous des nôtres ?",by:"Merci de nous répondre au plus tard le 29 janvier 2027.",yes:"Oui",no:"Non",
-f1:"Noms de toutes les personnes",f2:"E-mail ou téléphone",f4:"Nombre d’adultes",f5:"Enfants : nombre et âges",f6:"Restez-vous les deux nuits ?",f7:"Allergies et régimes alimentaires",f8:"Comment venez-vous ?",f9:"Un message pour nous",
-nights:["Oui, du vendredi au dimanche","Seulement du samedi au dimanche","Autre"],travel:["Je ne sais pas encore","Avion","Voiture","Train"],send:"Envoyer",privacy:"Vos informations nous servent uniquement à organiser notre week-end de mariage.",done:"Ceci est un aperçu. Rien n’a été envoyé."}};
+f1:"Noms de tous les adultes",f1n:"Vos noms",f2:"E-mail ou téléphone",f4:"Venez-vous avec des enfants ?",f5:"Prénoms et âges des enfants",f6:"Avez-vous besoin d’un lit pour enfant ?",f7:"Allergies et régimes alimentaires",f9:"Un message pour nous",
+kids:["Non","Oui"],beds:["Non","Lit bébé","Lit d’appoint","Les deux"],send:"Envoyer",privacy:"Vos informations nous servent uniquement à organiser notre week-end de mariage.",done:"Ceci est un aperçu. Rien n’a été envoyé."}};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
 let lang="de";
@@ -373,6 +372,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(ask);ro.observe(stage);ro.
 $$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 $$("[name=dabei]").forEach(r=>r.onchange=()=>{const neu=!$("#more").classList.contains("open");$("#more").classList.add("open");
  if(neu)setTimeout(()=>{const d=$("#more").getBoundingClientRect().top-innerHeight*.45;if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},350);$("#more").classList.toggle("no",r.value==="nein")});
+$("[name=kinder]").onchange=e=>$("#more").classList.toggle("mit-kind",e.target.selectedIndex===1);
 $("#form").onsubmit=e=>{e.preventDefault();$("#done").textContent=T[lang].done};
 setLang((navigator.language||"de").slice(0,2)==="fr"?"fr":(navigator.language||"de").slice(0,2)==="de"?"de":"en");
 </script>
