@@ -552,7 +552,7 @@ function draw(alles){
     stil(dawn,"opacity",ease(cl((q-2.8)/.6)));
     /* Computer: das Hochformat-Foto ist hoeher als der Schirm und faehrt vom Dorf hinunter zu Lichterketten und Festtafel */
     const quer=H>vh*1.05,fahrt=quer?H*.08+Math.max(0,H*.84-vh)*ease(cl((s-2.03)/1.1)):0;
-    stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:`scale(${1.14-.14*ease(cl((s-1.78)/1.6))})`);
+    stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:"none");
     const t=ease(cl((q-3.2)/.45));stil(where,"opacity",t);stil(where,"visibility",t?"visible":"hidden");stil(where,"transform",`translate3d(0,${(1-t)*50}px,0)`)}
   if(tage){
     const p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2.32*vh))*2.5;
