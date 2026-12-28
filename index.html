@@ -112,7 +112,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .link{display:inline-block;margin-top:.5em;color:var(--cr);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 
-.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:552vh;background:var(--au);color:var(--pa)}
+.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:500vh;background:var(--au);color:var(--pa)}
 .day{position:absolute;inset:0;overflow:hidden;will-change:opacity}
 .day img{height:100%;object-fit:cover;will-change:transform}
 .day::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(64 38 44/.88),rgb(64 38 44/.28) 48%,rgb(64 38 44/.3))}
@@ -121,7 +121,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .drive{background:var(--au)}.drive img{width:116%;max-width:none;object-position:0 72%;transform-origin:0 50%}
 @media(max-width:760px),(max-aspect-ratio:1/1){.day{background:var(--au)}.day img{width:100%;height:calc(85% - var(--bar) - var(--under));transform-origin:50% 100%;-webkit-mask:linear-gradient(to top,transparent,#000 24%);mask:linear-gradient(to top,transparent,#000 24%)}.drive img{object-position:46% 50%}
  .day::after{background:linear-gradient(to top,rgb(64 38 44/.8),rgb(64 38 44/.08) 46%,rgb(64 38 44/.2))}
- .hero{height:397vh}.days{height:472vh}}
+ .hero{height:397vh}.days{height:420vh}}
 .cap{position:absolute;z-index:1;inset:auto var(--pad) calc(clamp(28px,6vh,64px) + var(--bar) + var(--under));display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:2em}
 .cap h2{font-size:clamp(62px,10.5vw,204px);line-height:.9;grid-column:1/-1;grid-row:1;margin-left:-.03em;padding-bottom:.2em}
 .cap p{font-size:clamp(17px,1.5vw,25px)}
@@ -236,7 +236,7 @@ form{z-index:2}
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
  /* --over: die Buehnen reichen oben so weit hinter Uhr und Adressleiste */
  :root{--under:120px;--over:120px}
- .hero{--h:397vh;position:relative}.days{--h:472vh}
+ .hero{--h:397vh;position:relative}.days{--h:420vh}
  .hero,.days{view-timeline:--buehne block}.hero{overflow:clip}
  .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under) + var(--over));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
  .hero .stage{top:calc(-1*var(--over))}.pan,.title{top:var(--over)}.come{top:calc(50% + var(--over)/2)}
@@ -555,7 +555,7 @@ function draw(alles){
     stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:"none");
     const t=ease(cl((q-3.2)/.45));stil(where,"opacity",t);stil(where,"visibility",t?"visible":"hidden");stil(where,"transform",`translate3d(0,${(1-t)*50}px,0)`)}
   if(tage){
-    const p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2.32*vh))*2.5;
+    const p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-1.8*vh))*2.5;
     /* Tageswechsel: der naechste Tag schiebt sich von unten darueber, mit weich auslaufender Kante (K % hoch) */
     const on=day.map((d,i)=>i?ease(cl((p-(i-1)-.35)/.65)):1);
     day.forEach((d,i)=>{const q=on[i],K=30,e=q*(100+K),z=x=>x.toFixed(2);
