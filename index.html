@@ -290,13 +290,17 @@ form{z-index:2}
 .paar{display:none}
 @media(max-width:760px){
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
- .js .info{padding-bottom:0}
+ /* Das Paarfoto blendet gleich an seinem endgueltigen Platz auf und bleibt bis zum Seitenende stehen, nur der Text kommt noch hoch.
+    --schub: so weit rutschte es frueher am Ende noch hoch, --mehr: Zuschlag, wenn der Text hoeher ist als sein Platz (site.js), --halt: so viel laenger steht die Buehne */
+ .js{--schub:22px;--halt:calc(var(--schub) + var(--mehr,0px) + 64px)}
+ @supports(-webkit-touch-callout:none) and (height:100svh){.js{--schub:calc(22px + 100lvh - 100svh - var(--fuss) + 18px)}}
+ .js .info{padding-bottom:var(--halt)}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
  /* 187vw: das Schild passt in der Breite ganz auf den Schirm und sitzt frei unter der Adressleiste. Oben und unten laeuft das Foto in Aubergine aus */
  .js .lemon img{position:absolute;top:calc(var(--over,0px) + 5vw);height:min(187vw,92vh);height:min(187vw,92lvh);object-position:54% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 3%,rgb(0 0 0/.42) 7%,rgb(0 0 0/.74) 11%,rgb(0 0 0/.94) 15%,#000 19%,#000 80%,rgb(0 0 0/.93) 84%,rgb(0 0 0/.72) 88%,rgb(0 0 0/.4) 92.5%,rgb(0 0 0/.12) 97%,transparent);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
  .js .lemon::after{display:none}
- .js .lemon .paar{display:block;z-index:2;top:0;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
+ .js .lemon .paar{display:block;z-index:2;top:calc(-1*(var(--schub) + var(--mehr,0px)));--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
   --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
  .js .list{z-index:3;margin-top:-6vh;padding-bottom:135lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
@@ -310,7 +314,7 @@ form{z-index:2}
  /* Die Foto-Buehne ragt unter das Formular hinaus. Abschneiden, sonst bestimmt sie das Seitenende statt --kurz */
  .js main{overflow-y:clip}
  .js .pair,.js .answer::before{display:none}
- .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px - var(--kurz));background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
+ .js .answer{margin-top:calc(var(--ph) - 100lvh - var(--halt));min-height:calc(100lvh - var(--ph) + 22px - var(--kurz));background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
 }
 /* Wie bei .stage: nicht mit sticky festhalten, sonst malt Safari oben und unten einen Balken. Die Buehne reicht --over hinter die Uhr */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
@@ -320,7 +324,7 @@ form{z-index:2}
  .js .lemon img:not(.paar){animation:none}
  .js .list{margin-top:0;padding-top:calc(100lvh - 6vh)}
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
- .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - 172lvh) exit-crossing calc(var(--hi,300lvh) - 116lvh)}
+ .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - var(--halt) - 172lvh) exit-crossing calc(var(--hi,300lvh) - var(--halt) - 116lvh)}
  .js .lemon::before{transition:opacity .18s linear}
  @keyframes paar-auf{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
@@ -515,13 +519,13 @@ function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle(
 const stil=(e,k,v)=>{const m=e.merk||={};v=String(v);if(m[k]!==v){m[k]=v;k[0]==="-"?e.style.setProperty(k,v):e.style[k]=v}};
 const maske=(e,v)=>{stil(e,"webkitMaskImage",v);stil(e,"maskImage",v)};
 let mass=null;const masse=()=>mass||=(()=>{const a=getComputedStyle(stage),b=getComputedStyle(pan),c=getComputedStyle(lemon),z=(x,v)=>parseFloat(x.getPropertyValue(v))||0;
-  return{rand:z(a,"--under")+z(a,"--over"),horizon:z(b,"--at"),end:z(b,"--end"),over:z(c,"--over")}})();
+  return{rand:z(a,"--under")+z(a,"--over"),horizon:z(b,"--at"),end:z(b,"--end"),over:z(c,"--over"),halt:parseFloat(getComputedStyle(info).paddingBottom)||0}})();
 const nah=e=>{const r=e.getBoundingClientRect(),V=innerHeight,j=r.bottom>-V*.3&&r.top<V*1.3,vor=e.nah;e.nah=j;return j||vor!==false};
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),antwort=$(".answer"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
 paar.className="paar";lemon.append(paar);
 function fokus(){
   const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-masse().over,ende=handy.matches?i.bottom:antwort.getBoundingClientRect().top+.45*V;
+  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-masse().over,ende=handy.matches?i.bottom-masse().halt:antwort.getBoundingClientRect().top+.45*V;
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
@@ -531,7 +535,9 @@ function fokus(){
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
-new ResizeObserver(()=>{document.documentElement.style.setProperty("--ah",antwort.offsetHeight+"px");fokus()}).observe(antwort);
+new ResizeObserver(()=>{const w=document.documentElement.style;w.setProperty("--ah",antwort.offsetHeight+"px");
+  if(!$("#form [name=dabei]:checked")||$("#form").classList.contains("fertig"))w.setProperty("--mehr",Math.max(0,antwort.offsetHeight-(parseFloat(getComputedStyle(antwort).minHeight)||0))+"px");
+  mass=null;fokus()}).observe(antwort);
 function draw(alles){
   if(alles===true){mass=null;for(const e of[hero,days,info,antwort])e.nah=undefined}
   const m=masse(),vh=stage.offsetHeight-m.rand,nav=$("#nav").classList;
