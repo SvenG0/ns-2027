@@ -20,6 +20,9 @@
 --head:"Playfair","Playfair Display",Didot,serif;--body:"Josefin Sans","Avenir Next",sans-serif;--pad:clamp(20px,4vw,64px);--bar:0px;--under:0px;--fuss:18px}
 /* iPhone: Tippt man ganz unten, holt Safari erst seine Leiste hervor (rund 85px). Ja und Nein bleiben deshalb darueber */
 @supports(-webkit-touch-callout:none){:root{--fuss:104px}}
+/* Am Seitenende blendet Safari seine Leisten wieder ein und schob die Seite dabei hoch, die Koepfe lagen dann hinter der
+   Adressleiste. --kurz nimmt genau diese Strecke unter den Knoepfen weg, solange die Leisten zu sehen sind */
+:root{--kurz:0px}@supports(height:100dvh){:root{--kurz:clamp(0px,var(--fuss) - 18px - (100dvh - 100svh),var(--fuss) - 18px)}}
 /* --bar: Hoehe der Adressleiste am Handy. Buehnen fuellen den ganzen Schirm, Texte bleiben darueber sichtbar. */
 @supports(height:100lvh){:root{--bar:calc(100lvh - 100svh)}}
 *{box-sizing:border-box;margin:0}
@@ -200,7 +203,7 @@ form{position:relative;max-width:50vw}
  .row b{font-size:6.5vw}.row button{padding:5px 0}
  .grid{grid-template-columns:1fr}
  /* lvh statt svh: mit der Safari-Leiste oben ist der Schirm am Seitenende viel hoeher als am Anfang */
- .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:var(--fuss);scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:6px}.by{margin-top:.75em}.choice{margin-top:1.1em}
+ .answer{padding-top:0;min-height:calc(100lvh + 22px - var(--kurz));padding-bottom:calc(var(--fuss) - var(--kurz));scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:6px}.by{margin-top:.75em}.choice{margin-top:1.1em}
  .pair{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
  .pair img{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)));--pw:max(109.4vw,calc(var(--ph)*.74));position:static;width:var(--pw);max-width:none;margin-left:calc(50vw - var(--pw)*.54);height:var(--ph);object-position:54% 46%;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%)}
  .answer h2{font-size:12.2vw}
@@ -303,8 +306,10 @@ form{z-index:2}
  .js .row i{width:15px;height:15px;opacity:0}.js .row i::before,.js .row i::after{inset:7px 0}
  .js .row.an i{opacity:1}
  .js .fold p{padding:.5em 0 1.8em;max-width:none}
+ /* Die Foto-Buehne ragt unter das Formular hinaus. Abschneiden, sonst bestimmt sie das Seitenende statt --kurz */
+ .js main{overflow-y:clip}
  .js .pair,.js .answer::before{display:none}
- .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px);background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
+ .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px - var(--kurz));background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
 }
 /* Wie bei .stage: nicht mit sticky festhalten, sonst malt Safari oben und unten einen Balken. Die Buehne reicht --over hinter die Uhr */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
