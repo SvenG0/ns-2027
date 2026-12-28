@@ -44,8 +44,13 @@ a{color:inherit}
 
 /* Sprachen und Knopf in der Schrift der Namen (Josefin Sans). Die Schrift sitzt hoch in der Zeile, daher oben 3px mehr */
 .nav .lang button,.nav .pill{font-family:"Josefin Sans",sans-serif;font-weight:300;line-height:1.2}
-.nav .lang button{font-size:16px;letter-spacing:.12em;padding:12px 12px 8px 0}.nav .lang button[aria-pressed=false]{opacity:.72}
-.nav .pill{font-size:14px;letter-spacing:.06em;padding:9px 14px 6px}
+.nav .pill,.nav .lang button{font-size:14px;letter-spacing:.06em;padding:9px 14px 6px}
+/* Gewaehlte Sprache: derselbe feine Rahmen wie beim Knopf rechts. ::after vergroessert nur die Tippflaeche */
+.lang{display:flex}.nav .lang button{position:relative;color:inherit;border-radius:99px;padding-inline:11px;opacity:.8;transition:opacity .4s,background .4s,box-shadow .4s}
+.nav .lang button::after{content:"";position:absolute;inset:-8px 0}
+.nav .lang button[aria-pressed=true]{opacity:1;background:rgb(64 38 44/.34);box-shadow:inset 0 0 0 1px rgb(253 251 248/.42)}
+.nav.light .lang button[aria-pressed=true]{background:rgb(253 251 248/.45);box-shadow:inset 0 0 0 1px rgb(64 38 44/.4)}
+@media(hover:hover){.nav .lang button:hover{opacity:1}}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .hero{height:632vh;background:var(--au)}
 .pan{position:absolute;top:0;left:50%;width:max(100vw,122vh);max-width:none;transform:translate3d(-50%,0,0);will-change:transform}
