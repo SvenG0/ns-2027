@@ -298,7 +298,8 @@ form{z-index:2}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
  /* 187vw: das Schild passt in der Breite ganz auf den Schirm und sitzt frei unter der Adressleiste. Oben und unten laeuft das Foto in Aubergine aus */
  .js .lemon img{position:absolute;top:0;height:100%;object-position:28% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.08) 4%,rgb(0 0 0/.24) 11%,rgb(0 0 0/.46) 18%,rgb(0 0 0/.7) 25%,rgb(0 0 0/.9) 32%,#000 39%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
- .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
+ /* Fast schwarz statt Aubergine: Aubergine hellt die Schatten auf und liegt wie ein lila Schleier auf dem Foto. Links hinter den Woertern dunkler, unten frei, dort laeuft das Foto in Aubergine aus */
+ .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgb(20 10 13),rgb(20 10 13/.88) 42%,rgb(20 10 13/.52));-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.55) 7%,rgb(0 0 0/.9) 15%,#000 24%);mask:linear-gradient(to top,transparent,rgb(0 0 0/.55) 7%,rgb(0 0 0/.9) 15%,#000 24%);opacity:var(--d,0)}
  .js .lemon::after{display:none}
  /* Das Paar kommt wie die Seiten davor als eigenes Blatt von unten: es gehoert zum Abschnitt .answer und scrollt einfach mit.
     Oben laeuft das Foto durchsichtig aus, der Pool scheint durch. Alles liegt im Blatt selbst, was hinausragt schneidet Safari ab */
@@ -313,7 +314,7 @@ form{z-index:2}
  .js:lang(fr) .row b{font-size:8.8vw}
  .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
  .js .row b,.js .row i{transition:opacity .4s,transform .5s}
- .js .row b{opacity:.45}.js .row.an b{opacity:1}
+ .js .row b{opacity:.6}.js .row.an b{opacity:1}
  .js .row i{width:15px;height:15px;opacity:0}.js .row i::before,.js .row i::after{inset:7px 0}
  .js .row.an i{opacity:1}
  .js .fold p{padding:.5em 0 1.8em;max-width:none}
@@ -550,7 +551,7 @@ function fokus(){
     return Math.min(r.length-1,Math.max(0,u>0?offen+u/w:t>0?offen-t/w:offen))};
   const n=Math.round(o?weiter():reihe());
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const p=ease(cl((1.72*V-ende)/(.56*V))),d=(handy.matches?1:cl((H*.98-b.top)/(H*.46)))*(auf>=0?.8:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
+  const p=ease(cl((1.72*V-ende)/(.56*V))),d=(handy.matches?1:cl((H*.98-b.top)/(H*.46)))*(auf>=0?.8:handy.matches?.58:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
   stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(handy.matches?/* die ganze Liste blendet ein, waehrend das Bild ankommt */cl((H*.5-i.top)/(H*.36)):1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
