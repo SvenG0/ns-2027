@@ -491,54 +491,68 @@ function setLang(l){
         if(handy.matches||y<innerHeight*.12||y>innerHeight*.45)scrollTo({top:scrollY+y-innerHeight*(handy.matches?.2:.3),behavior:ruhig.matches?"instant":"smooth"})}};
     return r}));
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
-  {const d=$("#done"),k=d.dataset.k;d.textContent=k?t[k]:""}draw();
+  {const d=$("#done"),k=d.dataset.k;d.textContent=k?t[k]:""}draw(true);
 }
 const hero=$(".hero"),stage=$(".stage"),pan=$(".pan"),title=$(".title"),veil=$(".veil"),dawn=$(".dawn"),where=$(".where"),days=$(".days"),day=$$(".day");
 function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle("on",p*w.length>i+.2))}
 /* Dorf und Paar liegen uebereinander in einer festgehaltenen Buehne (.lemon). Die Fragen gleiten darueber,
    danach blendet das Paar an seinem Platz auf und die Rueckmeldung kommt von unten dazu.
    Am Computer bleibt die Buehne auch hinter dem Formular stehen: .info ist um die Hoehe von .answer (--ah) laenger */
+/* Fluessig scrollen: Stile nur setzen, wenn sie sich aendern, und nur Abschnitte berechnen, die in Sichtweite sind.
+   Verlaesst ein Abschnitt den Schirm, wird er noch einmal berechnet und steht damit im Endzustand */
+const stil=(e,k,v)=>{const m=e.merk||={};v=String(v);if(m[k]!==v){m[k]=v;k[0]==="-"?e.style.setProperty(k,v):e.style[k]=v}};
+const maske=(e,v)=>{stil(e,"webkitMaskImage",v);stil(e,"maskImage",v)};
+let mass=null;const masse=()=>mass||=(()=>{const a=getComputedStyle(stage),b=getComputedStyle(pan),c=getComputedStyle(lemon),z=(x,v)=>parseFloat(x.getPropertyValue(v))||0;
+  return{rand:z(a,"--under")+z(a,"--over"),horizon:z(b,"--at"),end:z(b,"--end"),over:z(c,"--over")}})();
+const nah=e=>{const r=e.getBoundingClientRect(),V=innerHeight,j=r.bottom>-V*.3&&r.top<V*1.3,vor=e.nah;e.nah=j;return j||vor!==false};
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),antwort=$(".answer"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
 paar.className="paar";lemon.append(paar);
 function fokus(){
   const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-(parseFloat(getComputedStyle(lemon).getPropertyValue("--over"))||0),ende=handy.matches?i.bottom:antwort.getBoundingClientRect().top+.45*V;
+  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-masse().over,ende=handy.matches?i.bottom:antwort.getBoundingClientRect().top+.45*V;
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
   const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
-  lemon.style.setProperty("--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));lemon.style.setProperty("--p",p.toFixed(3));lemon.style.setProperty("--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));l.style.opacity=(1-cl((1.8*V-ende)/(.34*V))).toFixed(3);
-  lemon.style.webkitMaskImage=lemon.style.maskImage=k<1?`linear-gradient(to bottom,rgb(0 0 0/${k}),rgb(0 0 0/${.35+.65*k}) 14%,#000 32%)`:"none"}
-handy.addEventListener("change",fokus);
+  stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
+  maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
+handy.addEventListener("change",()=>{mass=null;fokus()});
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--ah",antwort.offsetHeight+"px");fokus()}).observe(antwort);
-function draw(){
-  const px=v=>parseFloat(getComputedStyle(stage).getPropertyValue(v))||0,vh=stage.offsetHeight-px("--under")-px("--over"),horizon=+getComputedStyle(pan).getPropertyValue("--at"),end=+getComputedStyle(pan).getPropertyValue("--end"),k=4/Math.max(1,hero.offsetHeight/vh-2.32);
-  const s=-hero.getBoundingClientRect().top/vh*k;let p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=horizon-.647*ph,y1=end-ph;
-  pan.style.transform=`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.45)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`;
-  const out=cl(p/.3);title.style.transform=`translate3d(0,${-out*vh*.45}px,0)`;title.style.opacity=1-cl((out-.35)/.6);title.style.visibility=out>=1?"hidden":"";
-  veil.style.opacity=.62*cl((p-.55)/.2)+.38*ease(cl((s-2.45)/.45));words(".come",cl((p-.6)/.26));$(".come").style.opacity=1-cl((s-2.5)/.3);
-  const d=ease(cl((s-2.8)/.6));dawn.style.opacity=d;
-  /* Computer: das Hochformat-Foto ist hoeher als der Schirm und faehrt vom Dorf hinunter zu Lichterketten und Festtafel */
-  const H=dawn.offsetHeight,quer=H>vh*1.05,fahrt=quer?H*.08+Math.max(0,H*.84-vh)*ease(cl((s-2.95)/1.1)):0;
-  dawn.style.transform=quer?`translate3d(0,${-fahrt}px,0)`:`scale(${1.14-.14*ease(cl((s-2.6)/1.6))})`;
-  const t=ease(cl((s-3.2)/.45));where.style.opacity=t;where.style.visibility=t?"visible":"hidden";where.style.transform=`translate3d(0,${(1-t)*50}px,0)`;
-  p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2.32*vh))*2.5;
-  /* Tageswechsel: der naechste Tag schiebt sich von unten darueber, mit weich auslaufender Kante (K % hoch) */
-  const on=day.map((d,i)=>i?ease(cl((p-(i-1)-.35)/.65)):1);
-  day.forEach((d,i)=>{const q=on[i],K=30,e=q*(100+K);
-    d.style.webkitMaskImage=d.style.maskImage=q<1?`linear-gradient(to top,#000 ${e-K}%,rgb(0 0 0/.8) ${e-K*.72}%,rgb(0 0 0/.5) ${e-K*.5}%,rgb(0 0 0/.2) ${e-K*.28}%,transparent ${e}%)`:"none";d.style.visibility=q>0?"":"hidden";
-    $("img",d).style.transform=`scale(${1.18-.12*cl((p-i+1)/2)})`;const c=$(".cap",d);c.style.opacity=1-cl((on[i+1]||0)/.22);c.style.transform=`translateY(${i?(1-q)*18:0}vh)`});
+function draw(alles){
+  if(alles===true){mass=null;for(const e of[hero,days,info,antwort])e.nah=undefined}
+  const m=masse(),vh=stage.offsetHeight-m.rand,nav=$("#nav").classList;
+  const tenuta=nah(hero),tage=nah(days),fragen=nah(info),form=nah(antwort);
+  if(tenuta){
+    const k=4/Math.max(1,hero.offsetHeight/vh-2.32),s=-hero.getBoundingClientRect().top/vh*k,p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=m.horizon-.647*ph,y1=m.end-ph,H=dawn.offsetHeight;
+    stil(pan,"transform",`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.45)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`);
+    const out=cl(p/.3);stil(title,"transform",`translate3d(0,${-out*vh*.45}px,0)`);stil(title,"opacity",1-cl((out-.35)/.6));stil(title,"visibility",out>=1?"hidden":"");
+    stil(veil,"opacity",.62*cl((p-.55)/.2)+.38*ease(cl((s-2.45)/.45)));words(".come",cl((p-.6)/.26));stil($(".come"),"opacity",1-cl((s-2.5)/.3));
+    stil(dawn,"opacity",ease(cl((s-2.8)/.6)));
+    /* Computer: das Hochformat-Foto ist hoeher als der Schirm und faehrt vom Dorf hinunter zu Lichterketten und Festtafel */
+    const quer=H>vh*1.05,fahrt=quer?H*.08+Math.max(0,H*.84-vh)*ease(cl((s-2.95)/1.1)):0;
+    stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:`scale(${1.14-.14*ease(cl((s-2.6)/1.6))})`);
+    const t=ease(cl((s-3.2)/.45));stil(where,"opacity",t);stil(where,"visibility",t?"visible":"hidden");stil(where,"transform",`translate3d(0,${(1-t)*50}px,0)`)}
+  if(tage){
+    const p=cl(-days.getBoundingClientRect().top/(days.offsetHeight-2.32*vh))*2.5;
+    /* Tageswechsel: der naechste Tag schiebt sich von unten darueber, mit weich auslaufender Kante (K % hoch) */
+    const on=day.map((d,i)=>i?ease(cl((p-(i-1)-.35)/.65)):1);
+    day.forEach((d,i)=>{const q=on[i],K=30,e=q*(100+K),z=x=>x.toFixed(2);
+      maske(d,q<1?`linear-gradient(to top,#000 ${z(e-K)}%,rgb(0 0 0/.8) ${z(e-K*.72)}%,rgb(0 0 0/.5) ${z(e-K*.5)}%,rgb(0 0 0/.2) ${z(e-K*.28)}%,transparent ${z(e)}%)`:"none");stil(d,"visibility",q>0?"":"hidden");
+      stil($("img",d),"transform",`scale(${1.18-.12*cl((p-i+1)/2)})`);const c=$(".cap",d);stil(c,"opacity",1-cl((on[i+1]||0)/.22));stil(c,"transform",`translateY(${i?(1-q)*18:0}vh)`)})}
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
-  $("#nav").classList.toggle("moved",scrollY>vh*.04);
-  $("#nav").classList.toggle("end",$(".answer").getBoundingClientRect().top<vh*.95);
-  const li=at?.dataset.tone==="light";$("#nav").classList.toggle("light",li);fokus();
+  nav.toggle("moved",scrollY>vh*.04);
+  nav.toggle("end",antwort.getBoundingClientRect().top<vh*.95);
+  nav.toggle("light",at?.dataset.tone==="light");
+  if(fragen||form)fokus();
 }
-let tick=0;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;draw()})};
-addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);addEventListener("load",draw);
+let tick=0,neu=false;const ask=()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;const a=neu;neu=false;draw(a)})};
+addEventListener("scroll",ask,{passive:true});addEventListener("resize",()=>{neu=true;ask()});
+/* Fotos vorab entpacken, eins nach dem anderen. Sonst stockt das Scrollen genau dann, wenn ein Foto zum ersten Mal auftaucht */
+addEventListener("load",async()=>{draw(true);for(const b of $$("main img"))try{await b.decode()}catch{}});
 /* Fotoposition neu setzen, sobald Safari die endgueltige Bildschirmhoehe kennt */
-if(window.ResizeObserver){const ro=new ResizeObserver(ask);ro.observe(stage);ro.observe(pan)}
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{neu=true;ask()});ro.observe(stage);ro.observe(pan)}
 $$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 $$("[name=dabei]").forEach(r=>r.onchange=()=>{const neu=!$("#more").classList.contains("open");$("#more").classList.add("open");
  if(neu)setTimeout(()=>{const d=$("#more").getBoundingClientRect().top-innerHeight*.45;if(d>0)scrollBy({top:d,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})},350);$("#more").classList.toggle("no",r.value==="nein")});
