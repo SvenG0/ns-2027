@@ -279,12 +279,15 @@ form{z-index:2}
 .js .row b,.js .row.open b{color:var(--pa);opacity:var(--o,.45);transition:opacity .5s}
 .js .row.an b{opacity:1}
 .js .row i{display:none}
+/* 30lvh Vorlauf + 60lvh je Frage, Halt nach 60 % davon: wie VOR, SCHRITT und HALT in site.js */
+.halt{position:absolute;left:0;width:1px;height:1px;top:calc(30lvh + (var(--i) + .6)*60lvh);pointer-events:none}
+@media(hover:none) and (pointer:coarse){.js{scroll-snap-type:y proximity}.halt{scroll-snap-align:start;scroll-snap-stop:always}}
 .js .fold p{opacity:0;transition:opacity .3s}.js .open .fold p{opacity:1;transition:opacity .55s .25s}
 /* Fragen am Handy: eine Buehne (.lemon) mit Dorf und Paar uebereinander bleibt stehen (site.js: fokus) */
 .paar{display:none}
 @media(max-width:760px){
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
- .js .info{padding-bottom:0;height:calc(210lvh + var(--n,8)*70lvh)}
+ .js .info{padding-bottom:0;height:calc(210lvh + var(--n,8)*60lvh)}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
  .js .lemon img{position:absolute;top:0;height:100%;object-position:33% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 4%,rgb(0 0 0/.4) 10%,rgb(0 0 0/.72) 16%,rgb(0 0 0/.93) 22%,#000 28%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
@@ -314,7 +317,7 @@ form{z-index:2}
 }}
 /* Fragen am Computer: dieselbe Buehne ueber die ganze Breite. Links liegt ein Verlauf unter den Woertern, rechts bleibt das Dorf hell */
 @media(min-width:761px){
- .js .info{display:block;padding:0 var(--pad);height:calc(165lvh + var(--n,8)*70lvh + var(--ah,100vh))}
+ .js .info{display:block;padding:0 var(--pad);height:calc(165lvh + var(--n,8)*60lvh + var(--ah,100vh))}
  .js .lemon{position:sticky;inset:auto;top:0;width:auto;margin:0 calc(var(--pad)*-1);height:100vh;height:100lvh;overflow:hidden}
  .js .lemon img{position:absolute;top:0;width:100%;height:100%;object-position:50% 50%;clip-path:none;animation:none;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.5) 7%,#000 18%) no-repeat;mask:linear-gradient(to top,transparent,rgb(0 0 0/.5) 7%,#000 18%) no-repeat}
  .js .lemon::before,.js .lemon::after{content:"";position:absolute;inset:0;height:auto;z-index:1;pointer-events:none;transition:opacity .15s linear}
@@ -485,6 +488,8 @@ function setLang(l){
     if(nach!==undefined){const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.href=KARTE;a.textContent=t.karte;$("p",r).append(a,nach)}
     $("button",r).onclick=e=>{if(e.detail)e.currentTarget.blur();zurFrage(i)};
     return r}));$("#list").replaceChildren(rad);
+  /* Haltepunkte: ein Wisch geht am Handy genau eine Frage weiter */
+  if(!$(".halt"))t.info.forEach((_,i)=>{const h=document.createElement("span");h.className="halt";h.style.setProperty("--i",i);$(".info").append(h)});
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   {const d=$("#done"),k=d.dataset.k;d.textContent=k?t[k]:""}draw();
 }
@@ -497,9 +502,9 @@ const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-m
 paar.className="paar";lemon.append(paar);
 /* Beim Scrollen klappt eine Frage nach der anderen auf. Die Liste steht still, das offene Wort bleibt immer auf gleicher Hoehe.
    VOR: Weg, bis die erste Frage aufgeht, SCHRITT: Scrollweg je Frage (in Schirmhoehen, passend zu .info in style.css) */
-const VOR=.3,SCHRITT=.7;let ziel=null;
+const VOR=.3,SCHRITT=.6,HALT=.6;let ziel=null;
 const hoch=()=>lemon.offsetHeight-(parseFloat(getComputedStyle(lemon).getPropertyValue("--over"))||0);
-function zurFrage(i){const top=Math.round(scrollY+info.getBoundingClientRect().top+hoch()*(VOR+SCHRITT*(i+.4)));ziel={i,top};fokus();scrollTo({top,behavior:ruhig.matches?"instant":"smooth"})}
+function zurFrage(i){const top=Math.round(scrollY+info.getBoundingClientRect().top+hoch()*(VOR+SCHRITT*(i+HALT)));ziel={i,top};fokus();scrollTo({top,behavior:ruhig.matches?"instant":"smooth"})}
 ["wheel","touchstart","keydown"].forEach(x=>addEventListener(x,()=>{ziel=null},{passive:true}));
 function fokus(){
   const l=$("#list"),rad=$(".rad",l),r=$$(".row",l),H=innerHeight;if(!r.length)return;
