@@ -289,7 +289,7 @@ form{z-index:2}
 .paar{display:none}
 @media(max-width:760px){
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
- .js .info{padding-bottom:0;height:calc(195lvh + var(--n,8)*60lvh)}
+ .js .info{padding-bottom:0;height:calc(175lvh + var(--n,8)*60lvh)}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
  .js .lemon img{position:absolute;top:0;height:100%;object-position:33% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 4%,rgb(0 0 0/.4) 10%,rgb(0 0 0/.72) 16%,rgb(0 0 0/.93) 22%,#000 28%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
@@ -312,7 +312,7 @@ form{z-index:2}
  .js .list{position:absolute;left:var(--pad);right:var(--pad);top:0;margin:0;animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(100% - 100lvh)}
  /* Bereiche in % vom Abschnitt, nicht mit --hi: Chrome behaelt sonst den Startpunkt von vor der Messung */
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
- .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(100% - 172lvh) exit-crossing calc(100% - 116lvh)}
+ .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(100% - 152lvh) exit-crossing calc(100% - 96lvh)}
  .js .lemon::before{transition:opacity .18s linear}
  @keyframes paar-auf{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
@@ -510,7 +510,7 @@ function zurFrage(i){const top=Math.round(scrollY+info.getBoundingClientRect().t
 ["wheel","touchstart","keydown"].forEach(x=>addEventListener(x,()=>{ziel=null},{passive:true}));
 function fokus(){
   const l=$("#list"),rad=$(".rad",l),r=$$(".row",l),H=innerHeight;if(!r.length)return;
-  const i=info.getBoundingClientRect(),V=hoch(),ende=handy.matches?i.bottom:antwort.getBoundingClientRect().top+.45*V;
+  const i=info.getBoundingClientRect(),V=hoch(),ende=handy.matches?i.bottom+.2*V:antwort.getBoundingClientRect().top+.45*V;
   if(ziel&&Math.abs(scrollY-ziel.top)<3){const z=ziel;setTimeout(()=>{if(ziel===z)ziel=null},150)}
   const w=-i.top/V-VOR,n=ziel?ziel.i:w<0?-1:Math.min(r.length-1,Math.floor(w/SCHRITT));
   let y=0;r.forEach((x,j)=>{const b=$("button",x),auf=j===n;if(j<n)y+=b.offsetHeight;
