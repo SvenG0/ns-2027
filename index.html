@@ -292,7 +292,7 @@ form{z-index:2}
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
  /* Das Paarfoto blendet gleich an seinem endgueltigen Platz auf und bleibt bis zum Seitenende stehen, nur der Text kommt noch hoch.
     --schub: so weit rutschte es frueher am Ende noch hoch, --mehr: Zuschlag, wenn der Text hoeher ist als sein Platz (site.js), --halt: so viel laenger steht die Buehne */
- .js{--schub:22px;--halt:calc(var(--schub) + var(--mehr,0px) + 64px)}
+ .js{--schub:22px;--halt:max(0px,var(--schub) + var(--mehr,0px) + 14px)}
  @supports(-webkit-touch-callout:none) and (height:100svh){.js{--schub:calc(22px + 100lvh - 100svh - var(--fuss) + 18px)}}
  .js .info{padding-bottom:var(--halt)}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
