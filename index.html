@@ -287,10 +287,10 @@ form{z-index:2}
  .js .where{background:linear-gradient(to top,rgb(64 38 44/.9),rgb(64 38 44/.45) 14%,transparent 34%),radial-gradient(75% 105% at 0 100%,rgb(64 38 44/.94),rgb(64 38 44/.78) 38%,rgb(64 38 44/.34) 70%,transparent)}
 }
 /* Fragen am Handy: eine Buehne (.lemon) mit Dorf und Paar uebereinander bleibt stehen (site.js: fokus) */
-.paar{display:none}
+.paar,.blatt{display:none}
 @media(max-width:760px){
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
- /* Das Paarfoto blendet gleich an seinem endgueltigen Platz auf und bleibt bis zum Seitenende stehen, nur der Text kommt noch hoch.
+ /* Masse fuer das Blatt mit dem Paarfoto (.blatt), damit am Seitenende alles an seinem Platz steht.
     --schub: so weit rutschte es frueher am Ende noch hoch, --mehr: Zuschlag, wenn der Text hoeher ist als sein Platz (site.js), --halt: so viel laenger steht die Buehne */
  .js{--schub:22px;--halt:max(0px,var(--schub) + var(--mehr,0px) + 14px)}
  @supports(-webkit-touch-callout:none) and (height:100svh){.js{--schub:calc(22px + 100lvh - 100svh - var(--fuss) + 18px)}}
@@ -300,9 +300,16 @@ form{z-index:2}
  .js .lemon img{position:absolute;top:0;height:100%;object-position:28% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.08) 4%,rgb(0 0 0/.24) 11%,rgb(0 0 0/.46) 18%,rgb(0 0 0/.7) 25%,rgb(0 0 0/.9) 32%,#000 39%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
  .js .lemon::after{display:none}
- .js .lemon .paar{display:block;z-index:2;top:calc(-1*(var(--schub) + var(--mehr,0px)));--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
-  --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
- .js .list{z-index:3;margin-top:-28vh;padding-bottom:157lvh}
+ /* Das Paar kommt wie die Seiten davor als eigenes Blatt von unten: es gehoert zum Abschnitt .answer und scrollt einfach mit */
+ .js .blatt{display:block;position:absolute;z-index:-1;left:0;right:0;top:calc(-1*(var(--over,0px) + var(--ph)));bottom:0;background:var(--au);overflow:visible;overflow-x:clip;pointer-events:none}
+ .js .blatt::before,.js .blatt::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+ .js .blatt::before{bottom:calc(100% - 2px);height:32vh;background:linear-gradient(to top,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0))}
+ .js .blatt::after{top:-1px;height:calc(var(--over,0px) + 26vh);background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0));opacity:var(--n,1);will-change:opacity}
+ .js .blatt .paar{display:block;position:absolute;object-fit:cover;top:0;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);
+  --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%,#000 calc(100% - var(--rand)),rgb(0 0 0/.93) calc(100% - var(--rand)*.82),rgb(0 0 0/.72) calc(100% - var(--rand)*.64),rgb(0 0 0/.4) calc(100% - var(--rand)*.42),rgb(0 0 0/.13) calc(100% - var(--rand)*.2),transparent);
+  /* --rand: weiche Oberkante, liegt am Seitenende hinter Uhr und Adressleiste */
+  --rand:max(56px,var(--over,0px));-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat}
+ .js .list{z-index:3;margin-top:-28vh;padding-bottom:142lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
  .js:lang(fr) .row b{font-size:8.8vw}
  .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
@@ -314,7 +321,7 @@ form{z-index:2}
  /* Die Foto-Buehne ragt unter das Formular hinaus. Abschneiden, sonst bestimmt sie das Seitenende statt --kurz */
  .js main{overflow-y:clip}
  .js .pair,.js .answer::before{display:none}
- .js .answer{margin-top:calc(var(--ph) - 100lvh - var(--halt));min-height:calc(100lvh - var(--ph) + 22px - var(--kurz));background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
+ .js .answer{margin-top:calc(var(--ph) - 100lvh - var(--halt));min-height:calc(100lvh - var(--ph) + 22px - var(--kurz));background:none;overflow:visible;overflow-x:clip;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
 }
 /* Wie bei .stage: nicht mit sticky festhalten, sonst malt Safari oben und unten einen Balken. Die Buehne reicht --over hinter die Uhr */
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
@@ -324,10 +331,7 @@ form{z-index:2}
  .js .lemon img:not(.paar){animation:none}
  .js .list{margin-top:0;padding-top:calc(100lvh - 28vh)}
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
- /* .da: erst wenn --hi gemessen ist, sonst rechnet Chrome mit dem Ersatzwert weiter */
- .js .lemon.da .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - var(--halt) - 172lvh) exit-crossing calc(var(--hi,300lvh) - var(--halt) - 116lvh)}
  .js .lemon::before{transition:opacity .18s linear}
- @keyframes paar-auf{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
 }}
 /* Fragen am Computer: dieselbe Buehne ueber die ganze Breite. Links liegt ein Verlauf unter den Woertern, rechts bleibt das Dorf hell */
@@ -503,7 +507,7 @@ function setLang(l){
     $("b",r).textContent=h;const[vor,nach]=p.split("{karte}");$("p",r).textContent=vor;
     if(nach!==undefined){const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.href=KARTE;a.textContent=t.karte;$("p",r).append(a,nach)}
     $("button",r).onclick=e=>{if(e.detail)e.currentTarget.blur();const on=!r.classList.contains("open");$$(".row").forEach(x=>{const y=x===r&&on;x.classList.toggle("open",y);$("button",x).setAttribute("aria-expanded",y)});
-      fokus();if(on){const vor=$$("#list .row button").slice(0,i).reduce((h,b)=>h+b.offsetHeight,0),y=$("#list .row").getBoundingClientRect().top+vor;
+      zuletzt=on?null:{i,y:scrollY};fokus();if(on){const vor=$$("#list .row button").slice(0,i).reduce((h,b)=>h+b.offsetHeight,0),y=$("#list .row").getBoundingClientRect().top+vor;
         /* am Computer nur nachruecken, wenn die Antwort sonst zu tief oder zu hoch steht */
         if(handy.matches||y<innerHeight*.12||y>innerHeight*.45)scrollTo({top:scrollY+y-innerHeight*(handy.matches?.2:.3),behavior:ruhig.matches?"instant":"smooth"})}};
     return r}));
@@ -525,18 +529,24 @@ const nah=e=>{const r=e.getBoundingClientRect(),V=innerHeight,j=r.bottom>-V*.3&&
 const RAFF=[[.69,.69],[.92,1.38],[1.45,1.98],[1.69,2.5],[1.95,2.8],[2.4,3.65]],raffen=s=>{for(let i=1;i<RAFF.length;i++){const[a,b]=RAFF[i-1],[c,d]=RAFF[i];if(s<c)return s<a?s:b+(s-a)/(c-a)*(d-b)}return s+1.25};
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),antwort=$(".answer"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
 paar.className="paar";lemon.append(paar);
+const blatt=document.createElement("div");blatt.className="blatt";blatt.append(paar.cloneNode());antwort.prepend(blatt);
+/* zuletzt geschlossene Antwort: ihr Wort bleibt hell und gibt erst beim Weiterscrollen nach und nach ab */
+let zuletzt=null;
 function fokus(){
   const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-masse().over,ende=handy.matches?i.bottom-masse().halt:antwort.getBoundingClientRect().top+.45*V;
+  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-masse().over,ende=handy.matches?1e6:antwort.getBoundingClientRect().top+.45*V;
+  /* Handy: der Verlauf oben auf dem Paarfoto verschwindet auf dem letzten Stueck */
+  if(handy.matches)stil(blatt,"--n",cl((i.bottom-V-14)/(H*.35)).toFixed(3));
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
+  const reihe=()=>{const s=cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1),t=zuletzt?1-Math.abs(scrollY-zuletzt.y)/(H*.5):0;if(t<=0){zuletzt=null;return s}return s+(zuletzt.i-s)*t};
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
-  const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
+  const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(reihe());
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
   const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.46))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
   stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
-new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");lemon.classList.add("da");fokus()}).observe(info);
+new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
 new ResizeObserver(()=>{const w=document.documentElement.style;w.setProperty("--ah",antwort.offsetHeight+"px");
   if(!$("#form [name=dabei]:checked")||$("#form").classList.contains("fertig"))w.setProperty("--mehr",Math.max(0,antwort.offsetHeight-(parseFloat(getComputedStyle(antwort).minHeight)||0))+"px");
   mass=null;fokus()}).observe(antwort);
