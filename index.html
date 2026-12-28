@@ -302,7 +302,7 @@ form{z-index:2}
  .js .lemon::after{display:none}
  .js .lemon .paar{display:block;z-index:2;top:calc(-1*(var(--schub) + var(--mehr,0px)));--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
   --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
- .js .list{z-index:3;margin-top:-6vh;padding-bottom:135lvh}
+ .js .list{z-index:3;margin-top:-28vh;padding-bottom:135lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
  .js:lang(fr) .row b{font-size:8.8vw}
  .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
@@ -322,9 +322,10 @@ form{z-index:2}
  .js .info::after{content:"";display:block}
  .js .lemon{position:absolute;left:var(--pad);right:var(--pad);top:calc(-1*var(--over));height:calc(100lvh + var(--over));animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(var(--hi,300lvh) - 100lvh)}
  .js .lemon img:not(.paar){animation:none}
- .js .list{margin-top:0;padding-top:calc(100lvh - 6vh)}
+ .js .list{margin-top:0;padding-top:calc(100lvh - 28vh)}
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
- .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - var(--halt) - 172lvh) exit-crossing calc(var(--hi,300lvh) - var(--halt) - 116lvh)}
+ /* .da: erst wenn --hi gemessen ist, sonst rechnet Chrome mit dem Ersatzwert weiter */
+ .js .lemon.da .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - var(--halt) - 172lvh) exit-crossing calc(var(--hi,300lvh) - var(--halt) - 116lvh)}
  .js .lemon::before{transition:opacity .18s linear}
  @keyframes paar-auf{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
@@ -531,11 +532,11 @@ function fokus(){
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
+  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.46))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
   stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
-new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
+new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");lemon.classList.add("da");fokus()}).observe(info);
 new ResizeObserver(()=>{const w=document.documentElement.style;w.setProperty("--ah",antwort.offsetHeight+"px");
   if(!$("#form [name=dabei]:checked")||$("#form").classList.contains("fertig"))w.setProperty("--mehr",Math.max(0,antwort.offsetHeight-(parseFloat(getComputedStyle(antwort).minHeight)||0))+"px");
   mass=null;fokus()}).observe(antwort);
