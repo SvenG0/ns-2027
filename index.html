@@ -118,15 +118,21 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .lemon{position:absolute;inset:0 0 0 auto;width:60%}
 .lemon img{position:sticky;top:0;height:100vh;height:100svh;object-fit:cover;object-position:26% 50%;
  -webkit-mask:linear-gradient(to right,transparent 2%,rgb(0 0 0/.12) 9%,rgb(0 0 0/.55) 19%,rgb(0 0 0/.92) 28%,#000 34%),linear-gradient(to top,transparent,#000 12%);-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent 2%,rgb(0 0 0/.12) 9%,rgb(0 0 0/.55) 19%,rgb(0 0 0/.92) 28%,#000 34%),linear-gradient(to top,transparent,#000 12%);mask-composite:intersect}
-/* Alle Antworten stehen offen da und gleiten beim Scrollen durch, die in der Mitte leuchtet (site.js: fokus) */
-.row{margin-bottom:clamp(34px,6vh,64px);opacity:.42;transition:opacity .45s}.row.an{opacity:1}
-.row b{font-size:clamp(32px,3.5vw,66px);font-variation-settings:"opsz" 60;line-height:1.2}
-.row p{padding-top:.35em;max-width:28em;white-space:pre-line;text-wrap:pretty}
-@media(min-width:761px){.row p{max-width:min(28em,36vw)}}
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)}
-.more>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .6s}
-.more.open{grid-template-rows:1fr}
-.more.open>div{visibility:visible}
+.row button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;gap:18px;align-items:center;padding:.12em 0}
+.row button:focus-visible b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.row b{font-size:clamp(32px,3.5vw,66px);font-variation-settings:"opsz" 60;line-height:1.2;transition:color .3s,transform .6s cubic-bezier(.16,1,.3,1)}
+.row button:hover b,.row.open b{color:var(--cr)}
+
+.row i{flex:none;width:26px;height:26px;position:relative;transition:transform .5s}
+.row i::before,.row i::after{content:"";position:absolute;inset:12.5px 0;background:currentColor}
+.row i::after{transform:rotate(90deg)}
+.row.open i{transform:rotate(45deg)}
+.fold,.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.16,1,.3,1)}
+.fold>div,.more>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .6s}
+.open .fold,.more.open{grid-template-rows:1fr}
+.open .fold>div,.more.open>div{visibility:visible}
+.fold p{padding:.3em 0 1.6em;max-width:28em;white-space:pre-line;text-wrap:pretty}
+@media(min-width:761px){.fold p{max-width:min(28em,35vw)}}
 
 /* z-index: sonst legt sich bei hohen Schirmen die Buehne der Tage ueber den Anfang des Fotos */
 .answer{--hoch:linear-gradient(to top,transparent,#000 22%);position:relative;z-index:2;background:var(--au);color:var(--pa);min-height:100svh;padding:clamp(110px,18vh,180px) var(--pad) clamp(80px,12vh,140px);overflow:clip}
@@ -179,7 +185,8 @@ form{position:relative;max-width:50vw}
  .info{display:block;padding-top:0;padding-bottom:clamp(28px,5vh,48px)}.list{margin-top:-4vw}
  .lemon{position:relative;inset:auto;width:auto;margin:0 calc(var(--pad)*-1)}
  .lemon img{--aus:linear-gradient(to top,transparent 2%,rgb(0 0 0/.05) 8%,rgb(0 0 0/.15) 15%,rgb(0 0 0/.33) 24%,rgb(0 0 0/.56) 33%,rgb(0 0 0/.78) 42%,rgb(0 0 0/.93) 51%,#000 60%);position:static;height:134vw;object-position:31% 50%;-webkit-mask:var(--aus);mask:var(--aus)}
- .row b{font-size:9.4vw;line-height:1.15}:root:lang(fr) .row b{font-size:8.8vw}
+ .row i{width:15px;height:15px}.row i::before,.row i::after{inset:7px 0}
+ .row b{font-size:6.5vw}.row button{padding:5px 0}
  .grid{grid-template-columns:1fr}
  /* lvh statt svh: mit der Safari-Leiste oben ist der Schirm am Seitenende viel hoeher als am Anfang */
  .answer{padding-top:0;min-height:calc(100lvh + 22px);padding-bottom:var(--fuss);scroll-margin-top:calc(100svh - 100lvh - 22px)}form{max-width:none;margin-top:6px}.by{margin-top:.75em}.choice{margin-top:1.1em}
@@ -276,8 +283,15 @@ form{z-index:2}
  .js .lemon::after{display:none}
  .js .lemon .paar{display:block;z-index:2;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
   --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
- .js .list{z-index:3;margin-top:-14vh;padding-bottom:115lvh}
- .js .row p{max-width:none}
+ .js .list{z-index:3;margin-top:-6vh;padding-bottom:135lvh}
+ .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
+ .js:lang(fr) .row b{font-size:8.8vw}
+ .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
+ .js .row b,.js .row i{transition:opacity .4s,transform .5s}
+ .js .row b{opacity:.45}.js .row.an b{opacity:1}
+ .js .row i{width:15px;height:15px;opacity:0}.js .row i::before,.js .row i::after{inset:7px 0}
+ .js .row.an i{opacity:1}
+ .js .fold p{padding:.5em 0 1.8em;max-width:none}
  .js .pair,.js .answer::before{display:none}
  .js .answer{margin-top:calc(var(--ph) - 100lvh);min-height:calc(100lvh - var(--ph) + 22px);background:none;/* Sprung haelt am iPhone frueher an, sonst liegen die Koepfe hinter der Adressleiste */scroll-margin-top:calc(var(--ph) + 100svh - 100lvh - 22px + (var(--fuss) - 18px)*.85)}
 }
@@ -285,12 +299,11 @@ form{z-index:2}
 @supports(animation-timeline:view()) and (height:100lvh){@media(prefers-reduced-motion:no-preference) and (max-width:760px){
  .js .info{view-timeline:--fragen block}
  .js .info::after{content:"";display:block}
- .js .lemon{position:absolute;left:var(--pad);right:var(--pad);top:calc(-1*var(--over));height:calc(100lvh + var(--over));animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(100% - 100lvh)}
+ .js .lemon{position:absolute;left:var(--pad);right:var(--pad);top:calc(-1*var(--over));height:calc(100lvh + var(--over));animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(var(--hi,300lvh) - 100lvh)}
  .js .lemon img:not(.paar){animation:none}
- .js .list{margin-top:0;padding-top:calc(100lvh - 14vh)}
- /* Bereiche in % vom Abschnitt, nicht mit --hi: Chrome behaelt sonst den Startpunkt von vor der Messung */
+ .js .list{margin-top:0;padding-top:calc(100lvh - 6vh)}
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
- .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(100% - 152lvh) exit-crossing calc(100% - 96lvh)}
+ .js .lemon .paar{animation:paar-auf ease-in-out both;animation-timeline:--fragen;animation-range:exit-crossing calc(var(--hi,300lvh) - 172lvh) exit-crossing calc(var(--hi,300lvh) - 116lvh)}
  .js .lemon::before{transition:opacity .18s linear}
  @keyframes paar-auf{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
@@ -306,6 +319,9 @@ form{z-index:2}
  .js .lemon .paar{--hoch:linear-gradient(to top,transparent,#000 22%);display:block;z-index:2;left:auto;right:6%;width:min(49%,940px);object-position:50% 38%;filter:brightness(.86) saturate(.9);opacity:calc((var(--p,0) - .08)*1.45);transform:scale(calc(1.05 - .05*var(--p,0)));will-change:opacity;transition:opacity .15s linear;
   -webkit-mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent) no-repeat,var(--hoch) no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent) no-repeat,var(--hoch) no-repeat;mask-composite:intersect}
  .js .list{z-index:3;width:50%;margin-top:-34vh;padding-bottom:calc(85lvh + var(--ah,100vh))}
+ .js .row b,.js .row.open b{color:var(--pa);opacity:.5}
+ .js .row i{opacity:0}.js .row b,.js .row i{transition:opacity .4s,transform .5s}
+ .js .row.an b,.js .row.an i,.js .row button:hover b,.js .row button:hover i,.js .row button:focus-visible b,.js .row button:focus-visible i{color:var(--pa);opacity:1}
  .js .pair,.js .answer::before{display:none}
  .js .answer{margin-top:calc(-1*var(--ah,100vh));background:none}
 }
@@ -458,11 +474,16 @@ function setLang(l){
   lang=T[l]?l:"de";const t=T[lang];document.documentElement.lang=lang;
   texte(document);kalender();
   $$("[data-words]").forEach(e=>{e.replaceChildren();t[e.dataset.words].split(" ").forEach(w=>{const s=document.createElement("span");s.className="w";s.textContent=w;e.append(s," ")})});
+  const open=$$(".row").findIndex(r=>r.classList.contains("open")&&$("button",r));
   $("#list").replaceChildren(...t.info.map(([h,p],i)=>{
-    const r=document.createElement("div");r.className="row";
-    r.innerHTML="<h3><b></b></h3><p></p>";
+    const r=document.createElement("div");r.className="row"+(i===open?" open":"");
+    r.innerHTML=`<h3><button type="button" aria-expanded="${r.classList.contains("open")}" aria-controls="f${i}"><b></b><i></i></button></h3><div class="fold" id="f${i}"><div><p></p></div></div>`;
     $("b",r).textContent=h;const[vor,nach]=p.split("{karte}");$("p",r).textContent=vor;
     if(nach!==undefined){const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.href=KARTE;a.textContent=t.karte;$("p",r).append(a,nach)}
+    $("button",r).onclick=e=>{if(e.detail)e.currentTarget.blur();const on=!r.classList.contains("open");$$(".row").forEach(x=>{const y=x===r&&on;x.classList.toggle("open",y);$("button",x).setAttribute("aria-expanded",y)});
+      fokus();if(on){const vor=$$("#list .row button").slice(0,i).reduce((h,b)=>h+b.offsetHeight,0),y=$("#list .row").getBoundingClientRect().top+vor;
+        /* am Computer nur nachruecken, wenn die Antwort sonst zu tief oder zu hoch steht */
+        if(handy.matches||y<innerHeight*.12||y>innerHeight*.45)scrollTo({top:scrollY+y-innerHeight*(handy.matches?.2:.3),behavior:ruhig.matches?"instant":"smooth"})}};
     return r}));
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   {const d=$("#done"),k=d.dataset.k;d.textContent=k?t[k]:""}draw();
@@ -476,12 +497,13 @@ const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-m
 paar.className="paar";lemon.append(paar);
 function fokus(){
   const l=$("#list"),r=$$("#list .row"),H=innerHeight;if(!r.length)return;
-  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-(parseFloat(getComputedStyle(lemon).getPropertyValue("--over"))||0),ende=handy.matches?i.bottom+.2*V:antwort.getBoundingClientRect().top+.45*V;
-  /* hell ist die Frage, die gerade durch die Mitte des Schirms laeuft */
-  const n=Math.max(0,r.findLastIndex(x=>x.getBoundingClientRect().top<H*.52));
+  const lt=r[0].getBoundingClientRect().top,b={top:lt,height:r.at(-1).getBoundingClientRect().bottom-lt},i=info.getBoundingClientRect(),V=lemon.offsetHeight-(parseFloat(getComputedStyle(lemon).getPropertyValue("--over"))||0),ende=handy.matches?i.bottom:antwort.getBoundingClientRect().top+.45*V;
+  const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
+  /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
+  const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1));
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.4))*.76,k=cl(-i.top/(H*.22));
-  lemon.style.setProperty("--d",Math.max(d,p&&.76+.24*cl(p*1.8)).toFixed(3));lemon.style.setProperty("--p",p.toFixed(3));lemon.style.setProperty("--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));l.style.opacity=(1-cl((1.8*V-ende)/(.34*V))).toFixed(3);
+  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.4))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
+  lemon.style.setProperty("--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));lemon.style.setProperty("--p",p.toFixed(3));lemon.style.setProperty("--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));l.style.opacity=(1-cl((1.8*V-ende)/(.34*V))).toFixed(3);
   lemon.style.webkitMaskImage=lemon.style.maskImage=k<1?`linear-gradient(to bottom,rgb(0 0 0/${k}),rgb(0 0 0/${.35+.65*k}) 14%,#000 32%)`:"none"}
 handy.addEventListener("change",fokus);
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
