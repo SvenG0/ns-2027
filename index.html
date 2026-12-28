@@ -560,7 +560,7 @@ function draw(alles){
     const on=day.map((d,i)=>i?ease(cl((p-(i-1)-.35)/.65)):1);
     day.forEach((d,i)=>{const q=on[i],K=30,e=q*(100+K),z=x=>x.toFixed(2);
       maske(d,q<1?`linear-gradient(to top,#000 ${z(e-K)}%,rgb(0 0 0/.8) ${z(e-K*.72)}%,rgb(0 0 0/.5) ${z(e-K*.5)}%,rgb(0 0 0/.2) ${z(e-K*.28)}%,transparent ${z(e)}%)`:"none");stil(d,"visibility",q>0?"":"hidden");
-      stil($("img",d),"transform",`scale(${1.18-.12*cl((p-i+1)/2)})`);const c=$(".cap",d);stil(c,"opacity",1-cl((on[i+1]||0)/.22));stil(c,"transform",`translateY(${i?(1-q)*18:0}vh)`)})}
+      stil($("img",d),"transform",/* am Handy fest: Zoomen ruckelt in Safari */handy.matches?"scale(1.12)":`scale(${1.18-.12*cl((p-i+1)/2)})`);const c=$(".cap",d);stil(c,"opacity",1-cl((on[i+1]||0)/.22));stil(c,"transform",`translateY(${i?(1-q)*18:0}vh)`)})}
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
   nav.toggle("moved",scrollY>vh*.04);
   nav.toggle("end",antwort.getBoundingClientRect().top<vh*.95);
