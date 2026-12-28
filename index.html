@@ -123,7 +123,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .drive{background:var(--au)}.drive img{width:116%;max-width:none;object-position:0 72%;transform-origin:0 50%}
 @media(max-width:760px),(max-aspect-ratio:1/1){.day{background:var(--au)}.day img{width:100%;height:calc(85% - var(--bar) - var(--under));transform-origin:50% 100%;-webkit-mask:linear-gradient(to top,transparent,#000 24%);mask:linear-gradient(to top,transparent,#000 24%)}.drive img{object-position:46% 50%}
  .day::after{background:linear-gradient(to top,rgb(64 38 44/.8),rgb(64 38 44/.08) 46%,rgb(64 38 44/.2))}
- .hero{--steh:.5;height:431vh}.days{height:420vh}}
+ .hero{--steh:.5;--rest:.25;height:448vh}.days{height:420vh}}
 .cap{position:absolute;z-index:1;inset:auto var(--pad) calc(clamp(28px,6vh,64px) + var(--bar) + var(--under));display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:2em}
 .cap h2{font-size:clamp(62px,10.5vw,204px);line-height:.9;grid-column:1/-1;grid-row:1;margin-left:-.03em;padding-bottom:.2em}
 .cap p{font-size:clamp(17px,1.5vw,25px)}
@@ -238,7 +238,7 @@ form{z-index:2}
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
  /* --over: die Buehnen reichen oben so weit hinter Uhr und Adressleiste */
  :root{--under:120px;--over:120px}
- .hero{--h:431vh;position:relative}.days{--h:420vh}
+ .hero{--h:448vh;position:relative}.days{--h:420vh}
  .hero,.days{view-timeline:--buehne block}.hero{overflow:clip}
  .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under) + var(--over));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
  .hero .stage{top:calc(-1*var(--over))}.pan,.title{top:var(--over)}.come{top:calc(50% + var(--over)/2)}
@@ -283,6 +283,8 @@ form{z-index:2}
  .pair img{--um:50% 0;--start:translate3d(0,0,0) scale(1.08);animation-range:exit-crossing -100lvh exit-crossing 0%,exit-crossing -98lvh exit-crossing -34lvh;-webkit-mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat;mask:linear-gradient(to top,transparent,rgb(0 0 0/.32) 3%,rgb(0 0 0/.7) 7%,rgb(0 0 0/.92) 13%,#000 21%,#000 calc(100% - 13vh),rgb(0 0 0/.5) calc(100% - 6vh),transparent calc(100% - 3px)) no-repeat}
  .pair::after{content:"";position:absolute;inset:0 0 auto;height:54lvh;background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.96) 12%,rgb(64 38 44/.86) 26%,rgb(64 38 44/.68) 41%,rgb(64 38 44/.45) 56%,rgb(64 38 44/.24) 71%,rgb(64 38 44/.08) 86%,rgb(64 38 44/0));will-change:opacity;animation:verblassen linear both;animation-timeline:--antwort;animation-range:exit-crossing -62lvh exit-crossing -4lvh}
 }}
+/* Handy: Untergrund der Tenuta, oben weich, steigt mit dem Foto (site.js) */
+@media(max-width:760px){.js .veil{top:-50vh;top:-50lvh;background:linear-gradient(to bottom,transparent,rgb(64 38 44/.08) 9lvh,rgb(64 38 44/.28) 18lvh,rgb(64 38 44/.55) 27lvh,rgb(64 38 44/.82) 37lvh,var(--au) 50lvh);visibility:hidden}.js .dawn{-webkit-mask-composite:source-in;mask-composite:intersect}}
 /* Tenuta am Computer: Foto ueber die volle Breite in ganzer Hoehe, site.js faehrt daran entlang; der Text steht links auf Aubergine */
 @media(min-width:761px) and (min-aspect-ratio:1/1){
  .js .dawn{inset:0 0 auto;height:auto;aspect-ratio:2200/2518}
@@ -528,8 +530,8 @@ function words(sel,p){const w=$$(sel+" .w");w.forEach((e,i)=>e.classList.toggle(
    Verlaesst ein Abschnitt den Schirm, wird er noch einmal berechnet und steht damit im Endzustand */
 const stil=(e,k,v)=>{const m=e.merk||={};v=String(v);if(m[k]!==v){m[k]=v;k[0]==="-"?e.style.setProperty(k,v):e.style[k]=v}};
 const maske=(e,v)=>{stil(e,"webkitMaskImage",v);stil(e,"maskImage",v)};
-let mass=null;const masse=()=>mass||=(()=>{const a=getComputedStyle(stage),b=getComputedStyle(pan),c=getComputedStyle(lemon),z=(x,v)=>parseFloat(x.getPropertyValue(v))||0;
-  return{rand:z(a,"--under")+z(a,"--over"),horizon:z(b,"--at"),end:z(b,"--end"),over:z(c,"--over"),steh:z(getComputedStyle(hero),"--steh"),halt:parseFloat(getComputedStyle(info).paddingBottom)||0}})();
+let mass=null;const masse=()=>mass||=(()=>{maske(dawn,"");const a=getComputedStyle(stage),b=getComputedStyle(pan),c=getComputedStyle(lemon),z=(x,v)=>parseFloat(x.getPropertyValue(v))||0;
+  return{unten:getComputedStyle(dawn).maskImage,rand:z(a,"--under")+z(a,"--over"),horizon:z(b,"--at"),end:z(b,"--end"),over:z(c,"--over"),steh:z(getComputedStyle(hero),"--steh"),rest:z(getComputedStyle(hero),"--rest"),halt:parseFloat(getComputedStyle(info).paddingBottom)||0}})();
 const nah=e=>{const r=e.getBoundingClientRect(),V=innerHeight,j=r.bottom>-V*.3&&r.top<V*1.3,vor=e.nah;e.nah=j;return j||vor!==false};
 const RAFF=[[.69,.69],[.92,1.38],[1.45,1.98],[1.69,2.5],[1.95,2.8],[2.4,3.65]],raffen=s=>{for(let i=1;i<RAFF.length;i++){const[a,b]=RAFF[i-1],[c,d]=RAFF[i];if(s<c)return s<a?s:b+(s-a)/(c-a)*(d-b)}return s+1.25};
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),antwort=$(".answer"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
@@ -566,14 +568,18 @@ function draw(alles){
   const m=masse(),vh=stage.offsetHeight-m.rand,nav=$("#nav").classList;
   const tenuta=nah(hero),tage=nah(days),fragen=nah(info),form=nah(antwort);
   if(tenuta){
-    /* s: Weg seit dem Start, bei 4.4 (+ --steh) liegt der Freitag ganz oben. q: derselbe Weg, nach dem Titel gerafft, damit "Wir heiraten" und die Tenuta zuegiger kommen */
-    const k=(4.4+m.steh)/Math.max(1,hero.offsetHeight/vh-1),s=-hero.getBoundingClientRect().top/vh*k,p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=m.horizon-.647*ph,y1=m.end-ph,H=dawn.offsetHeight,/* am Handy bleibt "Wir heiraten" laenger stehen: --steh */q=raffen(s<1.45?s:Math.max(1.45,s-m.steh));
+    /* s: Weg seit dem Start, bei 4.4 (+ --steh + --rest) liegt der Freitag ganz oben. q: derselbe Weg, nach dem Titel gerafft, damit "Wir heiraten" und die Tenuta zuegiger kommen */
+    const k=(4.4+m.steh+m.rest)/Math.max(1,hero.offsetHeight/vh-1),s=-hero.getBoundingClientRect().top/vh*k,p=cl(s/2.3),ph=pan.offsetHeight/vh,y0=m.horizon-.647*ph,y1=m.end-ph,H=dawn.offsetHeight,/* am Handy bleibt "Wir heiraten" laenger stehen: --steh */r=s<1.45?s:Math.max(1.45,s-m.steh),q=raffen(r);
     stil(pan,"transform",`translate3d(-50%,${vh*(y0+(y1-y0)*ease(cl(p/.45)))}px,0) scale(${1+.1*cl((p-.6)/.4)})`);
     const out=cl(p/.3);stil(title,"transform",`translate3d(0,${-out*vh*.45}px,0)`);stil(title,"opacity",1-cl((out-.35)/.6));stil(title,"visibility",out>=1?"hidden":"");
     const dunkel=cl((q-1.265)/.46),ab=ease(cl((q-2.45)/.45));
-    /* Handy: hinter dem Satz klar abdunkeln (.schatten), Aubergine kommt erst zum Wechsel auf die Tenuta */
-    stil(schatten,"opacity",handy.matches?dunkel:0);stil(veil,"opacity",handy.matches?ab:.62*dunkel+.38*ab);words(".come",cl((q-1.38)/.6));stil($(".come"),"opacity",1-cl((q-2.5)/.3));
-    stil(dawn,"opacity",ease(cl((q-2.8)/.6)));
+    stil(schatten,"opacity",handy.matches?dunkel:0);
+    /* Handy: die Tenuta schiebt sich wie die Tage von unten ueber die Toskana, mit langer weicher Kante (K hoch, oben bei y). .veil ist ihr Untergrund und faehrt mit */
+    if(handy.matches){const u=cl((r-1.5)/1.15),t=.55*u+.45*ease(u),G=stage.offsetHeight,K=vh*.5,y=G-(G+K)*t,x=f=>(y+K*f).toFixed(1)+"px",an=t>0?"visible":"hidden";
+      stil(veil,"opacity",1);stil(veil,"visibility",an);stil(veil,"transform",`translate3d(0,${(y+K).toFixed(1)}px,0)`);stil(dawn,"visibility",an);
+      maske(dawn,t<1?`linear-gradient(to bottom,transparent ${x(0)},rgb(0 0 0/.08) ${x(.18)},rgb(0 0 0/.28) ${x(.36)},rgb(0 0 0/.55) ${x(.54)},rgb(0 0 0/.82) ${x(.74)},#000 ${x(1)}),${m.unten}`:"")}
+    else{stil(veil,"visibility","");stil(veil,"transform","");stil(dawn,"visibility","");stil(veil,"opacity",.62*dunkel+.38*ab)}words(".come",cl((q-1.38)/.6));stil($(".come"),"opacity",1-cl((q-2.5)/.3));
+    stil(dawn,"opacity",handy.matches?1:ease(cl((q-2.8)/.6)));
     /* Computer: das Hochformat-Foto ist hoeher als der Schirm und faehrt vom Dorf hinunter zu Lichterketten und Festtafel */
     const quer=H>vh*1.05,fahrt=quer?H*.08+Math.max(0,H*.84-vh)*ease(cl((s-2.03)/1.1)):0;
     stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:"none");
