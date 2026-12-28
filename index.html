@@ -281,13 +281,15 @@ form{z-index:2}
 .js .row i{display:none}
 /* 30lvh Vorlauf + 60lvh je Frage, Halt nach 60 % davon: wie VOR, SCHRITT und HALT in site.js */
 .halt{position:absolute;left:0;width:1px;height:1px;top:calc(30lvh + (var(--i) + .6)*60lvh);pointer-events:none}
-@media(hover:none) and (pointer:coarse){.js{scroll-snap-type:y proximity}.halt{scroll-snap-align:start;scroll-snap-stop:always}}
+@media(hover:none) and (pointer:coarse){.js{scroll-snap-type:y proximity}.halt,#antwort{scroll-snap-align:start;scroll-snap-stop:always}
+/* Formular offen: frei scrollen, sonst zieht der Haltepunkt beim Ausfuellen zurueck */
+:root:has(#more.open) #antwort{scroll-snap-align:none}}
 .js .fold p{opacity:0;transition:opacity .3s}.js .open .fold p{opacity:1;transition:opacity .55s .25s}
 /* Fragen am Handy: eine Buehne (.lemon) mit Dorf und Paar uebereinander bleibt stehen (site.js: fokus) */
 .paar{display:none}
 @media(max-width:760px){
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
- .js .info{padding-bottom:0;height:calc(210lvh + var(--n,8)*60lvh)}
+ .js .info{padding-bottom:0;height:calc(195lvh + var(--n,8)*60lvh)}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
  .js .lemon img{position:absolute;top:0;height:100%;object-position:33% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 4%,rgb(0 0 0/.4) 10%,rgb(0 0 0/.72) 16%,rgb(0 0 0/.93) 22%,#000 28%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
