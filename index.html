@@ -292,11 +292,11 @@ form{z-index:2}
  .js{--ph:max(118vw,calc(100lvh - 121px - var(--fuss) - 12.2vw - var(--zeile,0px)))}
  .js .info{padding-bottom:0}
  .js .lemon{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--au)}
- /* 187vw: das Schild passt in der Breite ganz auf den Schirm, darunter laeuft das Foto in Aubergine aus */
- .js .lemon img{position:absolute;top:0;height:min(100%,calc(187vw + var(--over,0px)));object-position:54% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.1) 3%,rgb(0 0 0/.34) 7%,rgb(0 0 0/.64) 11%,rgb(0 0 0/.89) 16%,#000 21%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
+ /* 187vw: das Schild passt in der Breite ganz auf den Schirm und sitzt frei unter der Adressleiste. Oben und unten laeuft das Foto in Aubergine aus */
+ .js .lemon img{position:absolute;top:calc(var(--over,0px) + 5vw);height:min(187vw,92vh);height:min(187vw,92lvh);object-position:54% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.12) 3%,rgb(0 0 0/.42) 7%,rgb(0 0 0/.74) 11%,rgb(0 0 0/.94) 15%,#000 19%,#000 80%,rgb(0 0 0/.93) 84%,rgb(0 0 0/.72) 88%,rgb(0 0 0/.4) 92.5%,rgb(0 0 0/.12) 97%,transparent);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
  .js .lemon::after{display:none}
- .js .lemon .paar{display:block;z-index:2;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
+ .js .lemon .paar{display:block;z-index:2;top:0;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);opacity:var(--p,0);will-change:opacity;transform:scale(calc(1.05 - .05*var(--p,0)));transform-origin:54% 45%;
   --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%)}
  .js .list{z-index:3;margin-top:-6vh;padding-bottom:135lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
