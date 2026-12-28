@@ -308,7 +308,7 @@ form{z-index:2}
   --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%,#000 68%,rgb(0 0 0/.92) 74%,rgb(0 0 0/.72) 81%,rgb(0 0 0/.44) 88%,rgb(0 0 0/.18) 94%,transparent);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat}
  /* zweites, gleiches Foto: fuellt den durchsichtigen Teil auf dem letzten Stueck auf, damit am Seitenende das ganze Foto steht */
  .js .blatt .oben{--rand:max(56px,var(--over,0px));--aus:linear-gradient(to top,transparent 45%,#000 60%,#000 calc(100% - var(--rand)),rgb(0 0 0/.72) calc(100% - var(--rand)*.64),rgb(0 0 0/.4) calc(100% - var(--rand)*.42),rgb(0 0 0/.13) calc(100% - var(--rand)*.2),transparent);opacity:calc(1 - var(--n,1));will-change:opacity;transition:opacity .18s linear}
- .js .list{z-index:3;margin-top:-74vh;padding-bottom:142lvh}
+ .js .list{z-index:3;margin-top:-70vh;padding-bottom:156lvh;transition:opacity .2s linear}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
  .js:lang(fr) .row b{font-size:8.8vw}
  .js .row button{padding:.75vh 0;gap:12px;-webkit-tap-highlight-color:transparent}
@@ -328,7 +328,7 @@ form{z-index:2}
  .js .info::after{content:"";display:block}
  .js .lemon{position:absolute;left:var(--pad);right:var(--pad);top:calc(-1*var(--over));height:calc(100lvh + var(--over));animation:halten-fragen linear both;animation-timeline:--fragen;animation-range:exit-crossing 0% exit-crossing calc(var(--hi,300lvh) - 100lvh)}
  .js .lemon img:not(.paar){animation:none}
- .js .list{margin-top:0;padding-top:calc(100lvh - 74vh)}
+ .js .list{margin-top:0;padding-top:30lvh}
  /* Aufblenden haengt direkt am Scrollen: das Skript bekommt die Position in Safari nur ruckweise */
  .js .lemon::before{transition:opacity .18s linear}
  @keyframes halten-fragen{to{transform:translate3d(0,calc(var(--hi,300lvh) - 100lvh),0)}}
@@ -538,7 +538,8 @@ function fokus(){
   if(handy.matches)stil(blatt,"--n",cl((i.bottom-V-14)/(H*.35)).toFixed(3));
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* nach dem Schliessen: das Wort bleibt hell; beim Weiterscrollen geht es zuegig Wort fuer Wort weiter, bis es wieder zur normalen Reihenfolge passt */
-  const reihe=()=>{const s=cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1),z=zuletzt;if(!z)return s;const d=scrollY-z.y;
+  /* Handy: das Licht startet erst, wenn das Bild oben angekommen ist (i.top=0), vorher bleibt das erste Wort hell */
+  const reihe=()=>{const s=(handy.matches?cl(-i.top/(H*.42)):cl((H*.6-b.top)/(b.height+H*.02)))*(r.length-1),z=zuletzt;if(!z)return s;const d=scrollY-z.y;
     if(Math.abs(d)<3){z.seite=s<z.i?-1:1;return z.i}
     const v=d*z.seite>0?z.i+d/(b.height/r.length*.62):z.i;if((v-s)*z.seite>=0){zuletzt=null;return s}return v};
   /* offene Antwort: ihr Wort bleibt hell, solange sie gelesen wird. Rutscht sie oben oder unten hinaus, geht das Licht Wort fuer Wort weiter, keins wird uebersprungen */
@@ -546,8 +547,8 @@ function fokus(){
     return Math.min(r.length-1,Math.max(0,u>0?offen+u/w:t>0?offen-t/w:offen))};
   const n=Math.round(o?weiter():reihe());
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*(handy.matches?1.04:.98)-b.top)/(H*.46))*(auf>=0?.8:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
-  stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
+  const p=ease(cl((1.72*V-ende)/(.56*V))),d=(handy.matches?1:cl((H*.98-b.top)/(H*.46)))*(auf>=0?.8:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
+  stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(handy.matches?/* die ganze Liste blendet ein, waehrend das Bild ankommt */cl((H*.5-i.top)/(H*.36)):1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
