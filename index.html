@@ -300,13 +300,14 @@ form{z-index:2}
  .js .lemon img{position:absolute;top:0;height:100%;object-position:28% 50%;--aus:linear-gradient(to top,transparent,rgb(0 0 0/.08) 4%,rgb(0 0 0/.24) 11%,rgb(0 0 0/.46) 18%,rgb(0 0 0/.7) 25%,rgb(0 0 0/.9) 32%,#000 39%);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat;clip-path:none}
  .js .lemon::before{content:"";position:absolute;inset:0;z-index:1;background:var(--au);opacity:var(--d,0)}
  .js .lemon::after{display:none}
- /* Das Paar kommt wie die Seiten davor als eigenes Blatt von unten: es gehoert zum Abschnitt .answer und scrollt einfach mit */
- .js .blatt{display:block;position:absolute;z-index:-1;left:0;right:0;/* --saum: der weiche Verlauf ueber dem Foto liegt im Blatt selbst, was darueber hinausragt schneidet Safari ab */--saum:32vh;top:calc(-1*(var(--over,0px) + var(--ph) + var(--saum)));bottom:0;background:linear-gradient(to bottom,rgb(64 38 44/0),rgb(64 38 44/.09) calc(var(--saum)*.18),rgb(64 38 44/.26) calc(var(--saum)*.36),rgb(64 38 44/.5) calc(var(--saum)*.53),rgb(64 38 44/.74) calc(var(--saum)*.7),rgb(64 38 44/.92) calc(var(--saum)*.86),rgb(64 38 44) var(--saum));overflow:hidden;will-change:transform;pointer-events:none}
- .js .blatt::after{content:"";position:absolute;left:0;right:0;top:calc(var(--saum) - 1px);height:calc(var(--over,0px) + 26vh);background:linear-gradient(to bottom,rgb(64 38 44),rgb(64 38 44/.92) 14%,rgb(64 38 44/.74) 30%,rgb(64 38 44/.5) 47%,rgb(64 38 44/.26) 64%,rgb(64 38 44/.09) 82%,rgb(64 38 44/0));opacity:var(--n,1);will-change:opacity}
- .js .blatt .paar{display:block;position:absolute;object-fit:cover;top:var(--saum);--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);
-  --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%,#000 calc(100% - var(--rand)),rgb(0 0 0/.93) calc(100% - var(--rand)*.82),rgb(0 0 0/.72) calc(100% - var(--rand)*.64),rgb(0 0 0/.4) calc(100% - var(--rand)*.42),rgb(0 0 0/.13) calc(100% - var(--rand)*.2),transparent);
-  /* --rand: weiche Oberkante, liegt am Seitenende hinter Uhr und Adressleiste */
-  --rand:max(56px,var(--over,0px));-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat}
+ /* Das Paar kommt wie die Seiten davor als eigenes Blatt von unten: es gehoert zum Abschnitt .answer und scrollt einfach mit.
+    Oben laeuft das Foto durchsichtig aus, der Pool scheint durch. Alles liegt im Blatt selbst, was hinausragt schneidet Safari ab */
+ .js .blatt{--saum:20vh;--h2:calc(var(--over,0px) + var(--ph) + 3lvh);--tief:calc(var(--saum) + var(--h2)*.3);display:block;position:absolute;z-index:-1;left:0;right:0;top:calc(-1*(var(--over,0px) + var(--ph) + var(--saum)));bottom:0;overflow:hidden;will-change:transform;pointer-events:none;
+  background:linear-gradient(to bottom,rgb(64 38 44/0),rgb(64 38 44/.09) calc(var(--tief)*.18),rgb(64 38 44/.26) calc(var(--tief)*.36),rgb(64 38 44/.5) calc(var(--tief)*.53),rgb(64 38 44/.74) calc(var(--tief)*.7),rgb(64 38 44/.92) calc(var(--tief)*.86),rgb(64 38 44) var(--tief))}
+ .js .blatt .paar{display:block;position:absolute;object-fit:cover;top:var(--saum);--pw:max(109.4vw,calc(var(--h2)*.647));height:var(--h2);width:var(--pw);max-width:none;left:calc(50vw - var(--pw)*.54);object-position:54% 46%;filter:brightness(.86) saturate(.9);
+  --aus:linear-gradient(to top,transparent 1%,rgb(0 0 0/.05) 5%,rgb(0 0 0/.16) 9%,rgb(0 0 0/.35) 14%,rgb(0 0 0/.58) 19%,rgb(0 0 0/.8) 24%,rgb(0 0 0/.94) 29%,#000 34%,#000 68%,rgb(0 0 0/.92) 74%,rgb(0 0 0/.72) 81%,rgb(0 0 0/.44) 88%,rgb(0 0 0/.18) 94%,transparent);-webkit-mask:var(--aus) no-repeat;mask:var(--aus) no-repeat}
+ /* zweites, gleiches Foto: fuellt den durchsichtigen Teil auf dem letzten Stueck auf, damit am Seitenende das ganze Foto steht */
+ .js .blatt .oben{--rand:max(56px,var(--over,0px));--aus:linear-gradient(to top,transparent 45%,#000 60%,#000 calc(100% - var(--rand)),rgb(0 0 0/.72) calc(100% - var(--rand)*.64),rgb(0 0 0/.4) calc(100% - var(--rand)*.42),rgb(0 0 0/.13) calc(100% - var(--rand)*.2),transparent);opacity:calc(1 - var(--n,1));will-change:opacity;transition:opacity .18s linear}
  .js .list{z-index:3;margin-top:-28vh;padding-bottom:142lvh}
  .js .row b,.js .row.open b,.js .row button:hover b{font-size:9.4vw;line-height:1.15;white-space:nowrap;color:var(--pa);transform:none}
  .js:lang(fr) .row b{font-size:8.8vw}
@@ -527,7 +528,7 @@ const nah=e=>{const r=e.getBoundingClientRect(),V=innerHeight,j=r.bottom>-V*.3&&
 const RAFF=[[.69,.69],[.92,1.38],[1.45,1.98],[1.69,2.5],[1.95,2.8],[2.4,3.65]],raffen=s=>{for(let i=1;i<RAFF.length;i++){const[a,b]=RAFF[i-1],[c,d]=RAFF[i];if(s<c)return s<a?s:b+(s-a)/(c-a)*(d-b)}return s+1.25};
 const handy=matchMedia("(max-width:760px)"),ruhig=matchMedia("(prefers-reduced-motion:reduce)"),info=$(".info"),antwort=$(".answer"),lemon=$(".lemon"),paar=$(".pair img").cloneNode();
 paar.className="paar";lemon.append(paar);
-const blatt=document.createElement("div");blatt.className="blatt";blatt.append(paar.cloneNode());antwort.prepend(blatt);
+const blatt=document.createElement("div");blatt.className="blatt";const oben=paar.cloneNode();oben.classList.add("oben");oben.alt="";blatt.append(paar.cloneNode(),oben);antwort.prepend(blatt);
 /* zuletzt geschlossene Antwort: ihr Wort bleibt hell und gibt erst beim Weiterscrollen nach und nach ab */
 let zuletzt=null;
 function fokus(){
@@ -536,11 +537,14 @@ function fokus(){
   /* Handy: der Verlauf oben auf dem Paarfoto verschwindet auf dem letzten Stueck */
   if(handy.matches)stil(blatt,"--n",cl((i.bottom-V-14)/(H*.35)).toFixed(3));
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
-  const reihe=()=>{const s=cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1),t=zuletzt?1-Math.abs(scrollY-zuletzt.y)/(H*.5):0;if(t<=0){zuletzt=null;return s}return s+(zuletzt.i-s)*t};
+  /* nach dem Schliessen: das Wort bleibt hell; beim Weiterscrollen geht es zuegig Wort fuer Wort weiter, bis es wieder zur normalen Reihenfolge passt */
+  const reihe=()=>{const s=cl((H*.6-b.top)/(b.height+H*.02))*(r.length-1),z=zuletzt;if(!z)return s;const d=scrollY-z.y;
+    if(Math.abs(d)<3){z.seite=s<z.i?-1:1;return z.i}
+    const v=d*z.seite>0?z.i+d/(b.height/r.length*.45):z.i;if((v-s)*z.seite>=0){zuletzt=null;return s}return v};
   /* ist die offene Antwort aus dem Bild, leuchtet das Wort in der Mitte; sonst der Reihe nach */
   const n=auf>=0?auf:o?r.reduce((m,x,i)=>{const a=y=>{const q=y.getBoundingClientRect();return Math.abs(q.top+q.height/2-H*.5)};return a(x)<a(r[m])?i:m},0):Math.round(reihe());
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
-  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.46))*(auf>=0?.8:.66),k=cl(-i.top/(H*.22));
+  const p=ease(cl((1.72*V-ende)/(.56*V))),d=cl((H*.98-b.top)/(H*.46))*(auf>=0?.8:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
   stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
