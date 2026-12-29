@@ -117,13 +117,16 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:265vh;background:var(--au);color:var(--pa)}
 @media(max-width:760px),(max-aspect-ratio:1/1){.hero{--steh:.5;--rest:.25;height:448vh}.days{height:265vh}}
 /* Ablauf: drei Tage auf einer ruhigen Farbflaeche, zwischen dem Foto der Tenuta und dem Pool. Feine Linien, Tage im Creme von "Save the Date" */
-.plan{position:absolute;z-index:1;inset:calc(var(--over,0px) + 23vh) var(--pad) auto;list-style:none;margin:0;padding:0}
+/* mittig im sichtbaren Bereich: unter dem Knopf Antworten (64px) bis ueber die Leiste von Safari (svh) */
+.plan{position:absolute;z-index:1;inset:calc(var(--over,0px) + 64px) var(--pad) auto;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;align-content:center;list-style:none;margin:0;padding:0}
 .plan li>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:1em;border-top:1px solid rgb(235 207 167/.3);padding:clamp(14px,2.5vh,26px) 0 clamp(20px,3.9vh,40px)}
 .plan h2{grid-area:1/1;font-size:clamp(46px,14.6vw,92px);line-height:1.05;margin:0 0 0 -.03em;color:var(--cr)}
 .plan p{font-size:clamp(16px,1.4vw,23px);line-height:1.4}
 .plan .what{grid-area:2/1/auto/-1;margin-top:.45em}
-@media(min-width:761px) and (min-aspect-ratio:1/1){.plan{inset:0 var(--pad);align-content:center;display:grid}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.plan{inset:0 var(--pad);height:auto}
 .plan li>div{grid-template-columns:44% 1fr auto;padding:clamp(18px,3.6vh,44px) 0 clamp(22px,4.4vh,52px)}.plan h2{font-size:clamp(56px,min(8vw,14vh),150px)}.plan .what{grid-area:1/2;margin:0}}
+/* Handy: die Liste folgt dicht auf das Foto der Tenuta und gleitet dann an ihren Platz */
+@supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px){.js .plan{animation:plan-auf linear both;animation-timeline:--buehne;animation-range:entry-crossing 62lvh exit-crossing 120px}@keyframes plan-auf{0%{transform:translate3d(0,-20lvh,0)}to{transform:none}}}}
 
 .info{min-height:100vh;min-height:100svh;position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;background:var(--au);color:var(--pa);display:grid;grid-template-columns:repeat(12,1fr);padding:clamp(120px,20vh,220px) var(--pad);align-items:start}
 .list{grid-column:1/7;position:relative}
