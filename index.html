@@ -360,6 +360,9 @@ form{z-index:2}
 /* Ohne Poolbild: Ablauf und Fragen stehen zusammen auf einer Farbflaeche, zwischen dem Foto der Tenuta und unserem */
 .js .lemon img:not(.paar){display:none}
 .js .list{margin-top:-94vh}
+/* der Ablauf laeuft unter dem Knopf durch: dort fast deckend */
+@media(hover:none){.nav.fest .pill{background:rgb(64 38 44/.94)}}
+@media(hover:hover){.nav.fest .pill:not(:hover){background:rgb(64 38 44/.94)}}
 .plan li:last-child>div{border-bottom:1px solid rgb(235 207 167/.3)}
 @media(max-width:760px){.js .lemon::before{display:none}.js .lemon{background:none}
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference){.js .list{margin-top:0;padding-top:6lvh}}}}
@@ -597,6 +600,7 @@ function draw(alles){
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
   nav.toggle("moved",scrollY>vh*.04);
   nav.toggle("end",antwort.getBoundingClientRect().top<vh*.95);
+  nav.toggle("fest",!!at&&at!==hero);
   nav.toggle("light",at?.dataset.tone==="light");
   if(fragen||form)fokus();
 }
