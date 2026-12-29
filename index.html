@@ -127,6 +127,8 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .plan li>div{grid-template-columns:44% 1fr auto;padding:clamp(18px,3.6vh,44px) 0 clamp(22px,4.4vh,52px)}.plan h2{font-size:clamp(56px,min(8vw,14vh),150px)}.plan .what{grid-area:1/2;margin:0}}
 /* Handy: die Liste folgt dicht auf das Foto der Tenuta und gleitet dann an ihren Platz */
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px){.js .plan{animation:plan-auf linear both;animation-timeline:--buehne;animation-range:entry-crossing 62lvh exit-crossing 120px}@keyframes plan-auf{0%{transform:translate3d(0,-20lvh,0)}to{transform:none}}}}
+/* ohne Foto braucht es oben keinen Verlauf mehr, er wuerde nur den Freitag abdunkeln */
+.js .days::after{display:none}
 
 .info{min-height:100vh;min-height:100svh;position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;background:var(--au);color:var(--pa);display:grid;grid-template-columns:repeat(12,1fr);padding:clamp(120px,20vh,220px) var(--pad);align-items:start}
 .list{grid-column:1/7;position:relative}
