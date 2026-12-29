@@ -114,21 +114,20 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .link{display:inline-block;margin-top:.5em;color:var(--cr);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 
-.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:265vh;background:var(--au);color:var(--pa)}
-@media(max-width:760px),(max-aspect-ratio:1/1){.hero{--steh:.5;--rest:.25;height:448vh}.days{height:265vh}}
-/* Ablauf: drei Tage auf einer ruhigen Farbflaeche, zwischen dem Foto der Tenuta und dem Pool. Feine Linien, Tage im Creme von "Save the Date" */
-/* mittig im sichtbaren Bereich: unter dem Knopf Antworten (64px) bis ueber die Leiste von Safari (svh) */
-.plan{position:absolute;z-index:1;inset:calc(var(--over,0px) + 64px) var(--pad) auto;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;align-content:center;list-style:none;margin:0;padding:0}
+.days{position:relative;z-index:1;margin-top:-100vh;margin-top:-100lvh;height:auto;background:var(--au);color:var(--pa)}
+@media(max-width:760px),(max-aspect-ratio:1/1){.hero{--steh:.5;--rest:.25;height:448vh}.days{height:auto}}
+/* Ablauf: drei Tage auf ruhiger Farbflaeche. Laeuft normal mit (keine festgehaltene Buehne) und geht unten direkt in das Poolbild mit den Fragen ueber.
+   Feine Linien, Tage im Creme von "Save the Date" */
+.plan{list-style:none;margin:0;padding:clamp(24px,5vh,56px) var(--pad) 0}
 .plan li>div{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:1em;border-top:1px solid rgb(235 207 167/.3);padding:clamp(14px,2.5vh,26px) 0 clamp(20px,3.9vh,40px)}
 .plan h2{grid-area:1/1;font-size:clamp(46px,14.6vw,92px);line-height:1.05;margin:0 0 0 -.03em;color:var(--cr)}
 .plan p{font-size:clamp(16px,1.4vw,23px);line-height:1.4}
 .plan .what{grid-area:2/1/auto/-1;margin-top:.45em}
-@media(min-width:761px) and (min-aspect-ratio:1/1){.plan{inset:0 var(--pad);height:auto}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.plan{padding-top:12vh}
 .plan li>div{grid-template-columns:44% 1fr auto;padding:clamp(18px,3.6vh,44px) 0 clamp(22px,4.4vh,52px)}.plan h2{font-size:clamp(56px,min(8vw,14vh),150px)}.plan .what{grid-area:1/2;margin:0}}
-/* Handy: die Liste folgt dicht auf das Foto der Tenuta und gleitet dann an ihren Platz */
-@supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px){.js .plan{animation:plan-auf linear both;animation-timeline:--buehne;animation-range:entry-crossing 62lvh exit-crossing 120px}@keyframes plan-auf{0%{transform:translate3d(0,-20lvh,0)}to{transform:none}}}}
-/* ohne Foto braucht es oben keinen Verlauf mehr, er wuerde nur den Freitag abdunkeln */
-.js .days::after{display:none}
+.js .days .stage{position:relative;top:auto;left:auto;right:auto;height:auto;overflow:visible;animation:none}
+.js .days::after,.js .info::before{display:none}
+.js .info{margin-top:0}
 
 .info{min-height:100vh;min-height:100svh;position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;background:var(--au);color:var(--pa);display:grid;grid-template-columns:repeat(12,1fr);padding:clamp(120px,20vh,220px) var(--pad);align-items:start}
 .list{grid-column:1/7;position:relative}
@@ -358,6 +357,13 @@ form{z-index:2}
  .js .answer{margin-top:calc(-1*var(--ah,100vh));background:none}
 }
 
+/* Ohne Poolbild: Ablauf und Fragen stehen zusammen auf einer Farbflaeche, zwischen dem Foto der Tenuta und unserem */
+.js .lemon img:not(.paar){display:none}
+.js .list{margin-top:-94vh}
+.plan li:last-child>div{border-bottom:1px solid rgb(235 207 167/.3)}
+@media(max-width:760px){.js .lemon::before{display:none}.js .lemon{background:none}
+@supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference){.js .list{margin-top:0;padding-top:6lvh}}}}
+
 html:not(.js) .stage{position:relative;height:auto;overflow:hidden}
 html:not(.js) .nav{position:absolute;justify-content:flex-end}
 html:not(.js) :is(.hero,.days){height:auto;margin:0}
@@ -548,7 +554,7 @@ function fokus(){
   const offen=r.findIndex(x=>x.classList.contains("open")),o=offen>=0&&r[offen].getBoundingClientRect(),auf=o&&o.bottom>H*.25&&o.top<H*.9?offen:-1;
   /* nach dem Schliessen: das Wort bleibt hell; beim Weiterscrollen geht es zuegig Wort fuer Wort weiter, bis es wieder zur normalen Reihenfolge passt */
   /* Handy: das Licht startet erst, wenn das Bild oben angekommen ist (i.top=0), vorher bleibt das erste Wort hell */
-  const reihe=()=>{const s=(handy.matches?cl(-i.top/(H*.36)):cl((H*.6-b.top)/(b.height+H*.02)))*(r.length-1),z=zuletzt;if(!z)return s;const d=scrollY-z.y;
+  const reihe=()=>{const s=(handy.matches?cl((H*.3-i.top)/(H*.36)):cl((H*.6-b.top)/(b.height+H*.02)))*(r.length-1),z=zuletzt;if(!z)return s;const d=scrollY-z.y;
     if(Math.abs(d)<3){z.seite=s<z.i?-1:1;return z.i}
     const v=d*z.seite>0?z.i+d/(b.height/r.length*.62):z.i;if((v-s)*z.seite>=0){zuletzt=null;return s}return v};
   /* offene Antwort: ihr Wort bleibt hell, solange sie gelesen wird. Rutscht sie oben oder unten hinaus, geht das Licht Wort fuer Wort weiter, keins wird uebersprungen */
@@ -557,7 +563,7 @@ function fokus(){
   const n=Math.round(o?weiter():reihe());
   r.forEach((x,i)=>x.classList.toggle("an",i===n));
   const p=ease(cl((1.72*V-ende)/(.56*V))),d=(handy.matches?1:cl((H*.98-b.top)/(H*.46)))*(auf>=0?.8:handy.matches?.58:.66)*(handy.matches&&auf<0?1-.6*cl((H*.4-b.top-b.height)/(H*.4)):1),k=cl(-i.top/(H*.22));
-  stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(handy.matches?/* die ganze Liste blendet ein, waehrend das Bild ankommt */cl((H*.5-i.top)/(H*.36)):1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
+  stil(lemon,"--d",Math.max(d,p&&.66+.34*cl(p*1.8)).toFixed(3));stil(lemon,"--p",p.toFixed(3));stil(lemon,"--g",cl((H*.98-b.top)/(H*.4)).toFixed(3));stil(l,"opacity",(handy.matches?/* die ganze Liste blendet ein, waehrend das Bild ankommt */cl((H*.92-i.top)/(H*.3)):1-cl((1.8*V-ende)/(.34*V))).toFixed(3));
   maske(lemon,k<1?`linear-gradient(to bottom,rgb(0 0 0/${k.toFixed(3)}),rgb(0 0 0/${(.35+.65*k).toFixed(3)}) 14%,#000 32%)`:"none")}
 handy.addEventListener("change",()=>{mass=null;fokus()});
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
@@ -586,9 +592,8 @@ function draw(alles){
     stil(dawn,"transform",quer?`translate3d(0,${-fahrt}px,0)`:"none");
     const t=ease(cl((q-3.2)/.45));stil(where,"opacity",t);stil(where,"visibility",t?"visible":"hidden");stil(where,"transform",`translate3d(0,${(1-t)*50}px,0)`)}
   if(tage){
-    /* Ablauf: alle drei Tage stehen auf einer Seite und blenden beim Ankommen nacheinander ein */
-    const a=1-days.getBoundingClientRect().top/vh;
-    tag.forEach((d,i)=>{const t=ease(cl((a-.42-i*.15)/.28));stil(d,"opacity",t.toFixed(3));stil(d,"transform",`translate3d(0,${((1-t)*28).toFixed(1)}px,0)`)})}
+    /* Ablauf: alle drei Tage stehen auf einer Seite und blenden beim Hereinkommen nacheinander ein */
+    tag.forEach(d=>{const t=ease(cl((vh*.97-d.parentNode.getBoundingClientRect().top)/(vh*.2)));stil(d,"opacity",t.toFixed(3));stil(d,"transform",`translate3d(0,${((1-t)*24).toFixed(1)}px,0)`)})}
   const at=$$("[data-tone]").filter(s=>s.getBoundingClientRect().top<=40).pop();
   nav.toggle("moved",scrollY>vh*.04);
   nav.toggle("end",antwort.getBoundingClientRect().top<vh*.95);
