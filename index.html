@@ -115,7 +115,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .link{display:inline-block;margin-top:.5em;color:var(--cr);text-underline-offset:.25em;text-decoration-thickness:1px}
 
 
-@media(max-width:760px),(max-aspect-ratio:1/1){.hero{--steh:.056;--rest:.25;height:418vh}}
+@media(max-width:760px),(max-aspect-ratio:1/1){.hero{--steh:.056;--rest:-.046;height:398vh}}
 
 .info{min-height:100vh;min-height:100svh;position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;background:var(--au);color:var(--pa);display:grid;grid-template-columns:repeat(12,1fr);padding:clamp(120px,20vh,220px) var(--pad);align-items:start}
 .list{grid-column:1/7;position:relative}
@@ -223,7 +223,7 @@ form{z-index:2}
 @supports(animation-timeline:view()) and (height:100lvh){@media (prefers-reduced-motion:no-preference) and (max-width:760px),(prefers-reduced-motion:no-preference) and (max-aspect-ratio:1/1){
  /* --over: die Buehnen reichen oben so weit hinter Uhr und Adressleiste */
  :root{--under:120px;--over:120px}
- .hero{--h:418vh;position:relative}
+ .hero{--h:398vh;position:relative}
  .hero{view-timeline:--buehne block}.hero{overflow:clip}
  .stage{position:absolute;left:0;right:0;height:calc(100lvh + var(--under) + var(--over));animation:halten linear both;animation-timeline:--buehne;animation-range:exit-crossing 0% exit-crossing calc(var(--h) - 100lvh)}
  .hero .stage{top:calc(-1*var(--over))}.pan,.title{top:var(--over)}.come{top:calc(50% + var(--over)/2)}
