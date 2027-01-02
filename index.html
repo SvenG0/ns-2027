@@ -394,7 +394,7 @@ form{z-index:2}
  .plan,.js .list{width:min(100%,clamp(600px,46vw,900px));margin-inline:auto}
  .js .list{margin-top:0}
  /* der Platz, ueber den unser Foto stehen bleibt. Als Kasten, nicht als Innenabstand: der zaehlt bei sticky nicht mit */
- .js .info::after{content:"";display:block;height:calc(85lvh + var(--ah,100vh))}
+ .js .info::after{content:"";display:block;height:calc(35lvh + var(--ah,100vh))}
  /* --tag: Breite des laengsten Wochentags in em, so stehen Tage und Themen links buendig */
  .plan{--f:clamp(34px,3vw,54px);--tag:3.4;--x:calc(var(--f)*var(--tag) + 34px);padding:7vh 0 9vh}:lang(en) .plan{--tag:3.53}:lang(fr) .plan{--tag:4.06}
  .plan h2{font-size:clamp(34px,3vw,54px);line-height:1.2;padding-right:34px}
@@ -618,9 +618,9 @@ function fokus(){
   const H=innerHeight,V=stage.offsetHeight-masse().rand;
   /* Handy: der Verlauf oben auf dem Paarfoto verschwindet auf dem letzten Stueck */
   if(handy.matches){stil(blatt,"--n",cl((info.getBoundingClientRect().bottom-V-14)/(H*.35)).toFixed(3));stil(seite,"opacity",1);return}
-  /* Computer: Ablauf und Fragen blenden aus, dann blendet das Paar an seinem Platz auf */
-  const ende=antwort.getBoundingClientRect().top+.45*V;
-  stil(lemon,"--p",ease(cl((1.72*V-ende)/(.56*V))).toFixed(3));stil(seite,"opacity",(1-cl((1.92*V-ende)/(.34*V))).toFixed(3))}
+  /* Computer: waehrend die Themen oben hinausgehen und ausblenden, kommt das Paar schon an seinem Platz. Dazwischen bleibt der Schirm nie leer */
+  const a=antwort.getBoundingClientRect().top/V;
+  stil(lemon,"--p",ease(cl((.95-a)/.45)).toFixed(3));stil(seite,"opacity",cl((a-.58)/.37).toFixed(3))}
 handy.addEventListener("change",()=>{mass=null;fokus()});
 new ResizeObserver(()=>{document.documentElement.style.setProperty("--hi",info.offsetHeight+"px");fokus()}).observe(info);
 new ResizeObserver(()=>{const w=document.documentElement.style;w.setProperty("--ah",antwort.offsetHeight+"px");
