@@ -136,7 +136,7 @@ html[lang=de] .title .foot p{letter-spacing:.276em;margin-right:-.276em}
 .open .fold,.more.open{grid-template-rows:1fr}
 .open .fold>div,.more.open>div{visibility:visible}
 .fold p{padding:.3em 0 1.6em;max-width:28em;white-space:pre-line;text-wrap:pretty}
-@media(min-width:761px){.fold p{max-width:min(28em,35vw)}}
+@media(min-width:761px){.fold p{max-width:34em}}
 
 /* z-index: sonst legt sich bei hohen Schirmen die Buehne der Tage ueber den Anfang des Fotos */
 .answer{--hoch:linear-gradient(to top,transparent,#000 22%);position:relative;z-index:2;background:var(--au);color:var(--pa);min-height:100svh;padding:clamp(110px,18vh,180px) var(--pad) clamp(80px,12vh,140px);overflow:clip}
@@ -346,7 +346,7 @@ form{z-index:2}
  .js .lemon::before,.js .lemon::after{content:"";position:absolute;inset:0;height:auto;z-index:1;pointer-events:none;transition:opacity .15s linear}
  .js .lemon::before{background:linear-gradient(to bottom,rgb(64 38 44/.55),rgb(64 38 44/.3) 10%,transparent 24%),linear-gradient(to right,rgb(64 38 44/.93),rgb(64 38 44/.86) 22%,rgb(64 38 44/.66) 40%,rgb(64 38 44/.36) 58%,rgb(64 38 44/.16) 76%,rgb(64 38 44/.08));opacity:var(--g,0)}
  .js .lemon::after{background:var(--au);opacity:calc(var(--p,0)*2.3)}
- .js .lemon .paar{--hoch:linear-gradient(to top,transparent,#000 22%);display:block;z-index:2;left:auto;right:6%;width:min(49%,940px);object-position:50% 38%;filter:brightness(.86) saturate(.9);opacity:calc((var(--p,0) - .08)*1.45);transform:scale(calc(1.05 - .05*var(--p,0)));will-change:opacity;transition:opacity .15s linear;
+ .js .lemon .paar{--hoch:linear-gradient(to top,transparent,#000 22%);display:block;z-index:2;left:auto;right:6%;width:min(49%,940px);object-position:50% 80%;filter:brightness(.86) saturate(.9);opacity:calc((var(--p,0) - .08)*1.45);transform:scale(calc(1.05 - .05*var(--p,0)));will-change:opacity;transition:opacity .15s linear;
   -webkit-mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent) no-repeat,var(--hoch) no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(to right,transparent,rgb(0 0 0/.1) 8%,rgb(0 0 0/.5) 23%,rgb(0 0 0/.9) 37%,#000 46%,#000 70%,rgb(0 0 0/.86) 78%,rgb(0 0 0/.42) 89%,rgb(0 0 0/.08) 97%,transparent) no-repeat,var(--hoch) no-repeat;mask-composite:intersect}
  .js .list{z-index:3;width:50%;margin-top:-34vh;padding-bottom:calc(85lvh + var(--ah,100vh))}
  .js .row b,.js .row.open b{color:var(--pa);opacity:.5}
@@ -389,11 +389,14 @@ form{z-index:2}
 }
 @media(min-width:761px){
  .js .lemon::before{display:none}
- .seite{position:relative;z-index:3;box-sizing:border-box;min-height:100vh;margin-top:-100vh;margin-top:-100lvh;padding:10vh 0 6vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:8vw;align-content:start;align-items:start}
- .js .list{margin-top:15vh}
+ .seite{position:relative;z-index:3;box-sizing:border-box;min-height:100vh;margin-top:-100vh;margin-top:-100lvh;padding:10vh 0 6vh}
+ /* Ablauf und Themen untereinander in einer mittigen Spalte, wie am Handy */
+ .plan,.js .list{width:min(100%,clamp(600px,46vw,900px));margin-inline:auto}
+ .js .list{margin-top:0}
  /* der Platz, ueber den unser Foto stehen bleibt. Als Kasten, nicht als Innenabstand: der zaehlt bei sticky nicht mit */
  .js .info::after{content:"";display:block;height:calc(85lvh + var(--ah,100vh))}
- .plan{--x:42%;padding:7vh 0 9vh}
+ /* --tag: Breite des laengsten Wochentags in em, so stehen Tage und Themen links buendig */
+ .plan{--f:clamp(34px,3vw,54px);--tag:3.4;--x:calc(var(--f)*var(--tag) + 34px);padding:7vh 0 9vh}:lang(en) .plan{--tag:3.53}:lang(fr) .plan{--tag:4.06}
  .plan h2{font-size:clamp(34px,3vw,54px);line-height:1.2;padding-right:34px}
  .plan .punkte p{font-size:clamp(18px,1.45vw,26px);line-height:clamp(41px,3.6vw,65px);padding-left:36px}
  .plan .punkte p+p{margin-top:0}.plan .punkte p::before{top:calc(50% - 4px)}
